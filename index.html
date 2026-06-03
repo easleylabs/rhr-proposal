@@ -4,672 +4,691 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>RHR Plumbing — Easley Labs Proposal</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
 <style>
   :root {
-    --bg: #0B0B0F;
-    --card: #1A1A2E;
-    --card2: #12122A;
     --purple: #5B2DAB;
-    --purple-light: #8E6BEE;
+    --lav: #8E6BEE;
+    --ink: #0B0B0F;
+    --bg: #F6F4FB;
     --white: #FFFFFF;
-    --body: #E2E8F0;
-    --muted: #94A3B8;
-    --red: #EF4444;
-    --green: #22C55E;
-    --gold: #F59E0B;
-    --border: rgba(91,45,171,0.2);
+    --soft: #F0EBF9;
+    --border: #E4DCF5;
+    --muted: #6B6B80;
+    --green: #18A957;
+    --red: #DC2626;
+    --gold: #D97706;
+    --card-shadow: 0 2px 16px rgba(91,45,171,0.07);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--body); display: flex; min-height: 100vh; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Poppins', sans-serif; background: var(--bg); color: var(--ink); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
 
-  /* SIDEBAR */
-  .sidebar { width: 260px; min-height: 100vh; background: var(--card); border-right: 1px solid var(--border); position: fixed; top: 0; left: 0; display: flex; flex-direction: column; z-index: 100; }
-  .sidebar-logo { padding: 24px 20px 20px; border-bottom: 1px solid var(--border); }
-  .sidebar-nav { flex: 1; padding: 16px 12px; overflow-y: auto; }
-  .nav-label { font-size: 10px; font-weight: 700; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; padding: 8px 8px 4px; }
-  .nav-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 8px; cursor: pointer; font-size: 13px; color: var(--muted); margin-bottom: 2px; text-decoration: none; transition: all 0.2s; }
-  .nav-item:hover { background: rgba(91,45,171,0.12); color: var(--body); }
-  .nav-item.active { background: rgba(91,45,171,0.2); color: var(--purple-light); border-left: 3px solid var(--purple); }
-  .nav-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--purple); flex-shrink: 0; }
-  .sidebar-footer { padding: 16px 20px; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted); line-height: 1.6; }
+  /* ── TOPBAR ── */
+  .topbar { background: var(--ink); padding: 14px 40px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+  .topbar-right { font-size: 13px; color: rgba(255,255,255,0.5); text-align: right; line-height: 1.5; }
+  .topbar-right strong { color: rgba(255,255,255,0.9); display: block; }
 
-  /* MAIN */
-  .main { margin-left: 260px; flex: 1; padding: 0; }
-  .page-header { background: linear-gradient(135deg, #0B0B0F 0%, #1A1A2E 100%); border-bottom: 1px solid var(--border); padding: 40px 48px 36px; position: relative; overflow: hidden; }
-  .page-header::before { content: ''; position: absolute; top: -60px; right: -60px; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle, rgba(91,45,171,0.15) 0%, transparent 70%); }
-  .header-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(91,45,171,0.15); border: 1px solid rgba(91,45,171,0.3); color: var(--purple-light); font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; padding: 5px 12px; border-radius: 20px; margin-bottom: 16px; }
-  .page-title { font-size: 32px; font-weight: 700; color: var(--white); line-height: 1.2; margin-bottom: 8px; }
-  .page-title span { color: var(--purple-light); }
-  .page-subtitle { font-size: 15px; color: var(--muted); max-width: 600px; }
-  .header-meta { display: flex; gap: 24px; margin-top: 20px; flex-wrap: wrap; }
-  .header-meta-item { font-size: 12px; color: var(--muted); }
-  .header-meta-item strong { color: var(--body); }
+  /* ── HERO ── */
+  .hero { background: var(--white); border-bottom: 1px solid var(--border); padding: 64px 40px 56px; text-align: center; }
+  .hero-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--purple); background: var(--soft); display: inline-block; padding: 7px 18px; border-radius: 30px; margin-bottom: 24px; }
+  .hero-title { font-size: 52px; font-weight: 800; letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 20px; color: var(--ink); }
+  .hero-title span { color: var(--purple); }
+  .hero-sub { font-size: 19px; color: var(--muted); max-width: 640px; margin: 0 auto 36px; line-height: 1.65; }
+  .hero-meta { display: flex; justify-content: center; gap: 32px; flex-wrap: wrap; }
+  .hero-meta-item { font-size: 14px; color: var(--muted); }
+  .hero-meta-item strong { color: var(--ink); display: block; font-size: 15px; }
 
-  /* CONTENT */
-  .content { padding: 40px 48px; max-width: 1100px; }
-  .section { margin-bottom: 56px; scroll-margin-top: 80px; }
-  .section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
-  .section-num { width: 32px; height: 32px; border-radius: 8px; background: var(--purple); color: var(--white); font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .section-title { font-size: 20px; font-weight: 700; color: var(--white); }
-  .section-desc { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  /* ── SECTION WRAPPER ── */
+  .section-wrap { max-width: 1080px; margin: 0 auto; padding: 72px 40px; }
+  .section-wrap.tight { padding-top: 48px; padding-bottom: 48px; }
 
-  /* CARDS */
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
-  .card-sm { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
-  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  /* ── SECTION LABELS ── */
+  .section-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--purple); margin-bottom: 10px; }
+  .section-title { font-size: 36px; font-weight: 800; letter-spacing: -0.8px; line-height: 1.15; margin-bottom: 12px; }
+  .section-sub { font-size: 17px; color: var(--muted); margin-bottom: 40px; line-height: 1.65; max-width: 640px; }
 
-  /* STATS */
-  .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
-  .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; text-align: center; }
-  .stat-num { font-size: 28px; font-weight: 700; color: var(--purple-light); font-family: 'DM Mono', monospace; }
-  .stat-label { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  /* ── DIVIDER ── */
+  .divider { height: 1px; background: var(--border); margin: 0; }
 
-  /* ISSUES */
-  .issue { display: flex; gap: 12px; padding: 14px 16px; border-radius: 10px; margin-bottom: 8px; }
-  .issue.critical { background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.2); }
-  .issue.warning { background: rgba(142,107,238,0.08); border: 1px solid rgba(142,107,238,0.2); }
-  .issue.ok { background: rgba(34,197,94,0.08); border: 1px solid rgba(34,197,94,0.2); }
-  .issue-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
-  .issue-title { font-size: 14px; font-weight: 600; color: var(--white); }
-  .issue-desc { font-size: 13px; color: var(--muted); margin-top: 3px; line-height: 1.5; }
+  /* ── PRICING TIERS ── */
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: start; }
+  .tier-card { background: var(--white); border: 1.5px solid var(--border); border-radius: 20px; padding: 32px 28px; position: relative; box-shadow: var(--card-shadow); transition: transform 0.2s, box-shadow 0.2s; }
+  .tier-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(91,45,171,0.12); }
+  .tier-card.featured { border: 2.5px solid var(--purple); box-shadow: 0 12px 48px rgba(91,45,171,0.18); }
+  .tier-ribbon { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--purple); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 6px 20px; border-radius: 30px; white-space: nowrap; }
+  .tier-ribbon.gold { background: var(--gold); }
+  .tier-label { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: 0.5px; }
+  .tier-name { font-size: 24px; font-weight: 700; color: var(--ink); margin: 4px 0 2px; }
+  .tier-hook { font-size: 12px; font-weight: 700; color: var(--purple); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 18px; }
+  .tier-price { font-size: 52px; font-weight: 800; letter-spacing: -1.5px; line-height: 1; color: var(--ink); margin: 18px 0 6px; }
+  .tier-price sub { font-size: 18px; font-weight: 500; color: var(--muted); letter-spacing: 0; vertical-align: baseline; }
+  .tier-desc { font-size: 14px; color: var(--muted); margin-bottom: 22px; line-height: 1.6; min-height: 56px; }
+  .tier-hr { height: 1px; background: var(--border); margin: 0 0 18px; }
+  .tier-feats { list-style: none; }
+  .tier-feats li { font-size: 14px; color: var(--ink); padding: 7px 0; display: flex; gap: 10px; align-items: flex-start; line-height: 1.45; border-bottom: 1px solid #F3EFF9; }
+  .tier-feats li:last-child { border-bottom: none; }
+  .tier-feats li::before { content: '✓'; color: var(--purple); font-weight: 700; flex-shrink: 0; font-size: 15px; }
+  .tier-feats li.green { color: var(--green); font-weight: 600; }
+  .tier-feats li.green::before { color: var(--green); }
+  .tier-note { margin-top: 18px; padding: 12px 14px; background: var(--soft); border-radius: 10px; font-size: 13px; color: var(--muted); text-align: center; line-height: 1.45; }
+  .tier-note.purple { background: rgba(91,45,171,0.06); border: 1px solid rgba(91,45,171,0.2); color: var(--purple); font-weight: 600; }
 
-  /* QUOTE */
-  .quote-callout { background: var(--card2); border-left: 3px solid var(--purple); border-radius: 8px; padding: 14px 18px; margin: 16px 0; }
-  .quote-text { font-size: 13px; color: var(--body); font-style: italic; line-height: 1.6; }
-  .quote-source { font-size: 11px; color: var(--muted); margin-top: 6px; font-family: 'DM Mono', monospace; }
+  /* ── BUNDLE ── */
+  .bundle { background: var(--purple); border-radius: 20px; padding: 40px 44px; margin-top: 32px; display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center; }
+  .bundle-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-bottom: 10px; }
+  .bundle-title { font-size: 26px; font-weight: 800; color: #fff; letter-spacing: -0.5px; line-height: 1.25; margin-bottom: 10px; }
+  .bundle-desc { font-size: 15px; color: rgba(255,255,255,0.75); line-height: 1.65; }
+  .bundle-badge { background: #fff; border-radius: 16px; padding: 24px 28px; text-align: center; white-space: nowrap; }
+  .bundle-num { font-size: 36px; font-weight: 800; color: var(--green); letter-spacing: -0.5px; }
+  .bundle-badge-label { font-size: 13px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
 
-  /* COMPETITOR TABLE */
-  .comp-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  .comp-table th { background: var(--card2); color: var(--muted); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); }
-  .comp-table td { padding: 11px 14px; border-bottom: 1px solid rgba(255,255,255,0.04); vertical-align: top; }
-  .comp-table tr:hover td { background: rgba(91,45,171,0.04); }
-  .tier-badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
-  .tier-1 { background: rgba(239,68,68,0.15); color: #FCA5A5; }
-  .tier-2 { background: rgba(142,107,238,0.15); color: #FCD34D; }
-  .tier-3 { background: rgba(34,197,94,0.15); color: #86EFAC; }
-  .check { color: var(--green); }
-  .cross { color: var(--red); }
-  .partial { color: var(--purple-light); }
-
-  /* GAP ITEMS */
-  .gap-item { display: flex; gap: 16px; padding: 16px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px; }
-  .gap-num { width: 32px; height: 32px; border-radius: 8px; background: rgba(91,45,171,0.15); border: 1px solid var(--purple); color: var(--purple-light); font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .gap-title { font-size: 14px; font-weight: 600; color: var(--white); }
-  .gap-desc { font-size: 13px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
-  .gap-who { font-size: 11px; color: var(--purple-light); margin-top: 6px; font-family: 'DM Mono', monospace; }
-
-  /* FEATURE GRID */
-  .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-  .feature-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px; }
-  .feature-icon { font-size: 24px; margin-bottom: 10px; }
-  .feature-title { font-size: 14px; font-weight: 600; color: var(--white); margin-bottom: 6px; }
-  .feature-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
-
-  /* TAGS */
-  .tag { display: inline-block; padding: 3px 9px; border-radius: 4px; font-size: 11px; font-weight: 600; background: rgba(91,45,171,0.15); color: var(--purple-light); margin: 2px; }
-
-  /* PROGRESS */
-  .progress-bar { height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; margin-top: 8px; }
-  .progress-fill { height: 100%; border-radius: 3px; background: var(--purple); }
-
-  /* PRICING TIERS */
-  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 32px; }
-  .price-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 28px 24px; position: relative; transition: transform 0.2s; }
-  .price-card:hover { transform: translateY(-4px); }
-  .price-card.featured { border: 2px solid var(--purple); box-shadow: 0 0 40px rgba(91,45,171,0.2); }
-  .price-ribbon { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--purple); color: #fff; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 5px 16px; border-radius: 20px; white-space: nowrap; }
-  .price-ribbon.gold { background: var(--gold); color: #0B0B0F; }
-  .price-tier { font-size: 11px; color: var(--muted); font-weight: 600; letter-spacing: 0.5px; }
-  .price-name { font-size: 20px; font-weight: 700; color: var(--white); margin: 4px 0 2px; }
-  .price-hook { font-size: 11px; font-weight: 700; color: var(--purple-light); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
-  .price-amount { font-size: 44px; font-weight: 700; color: var(--white); letter-spacing: -1px; line-height: 1; margin: 16px 0 4px; font-family: 'DM Mono', monospace; }
-  .price-amount span { font-size: 18px; color: var(--muted); font-weight: 400; }
-  .price-sub { font-size: 13px; color: var(--muted); margin-bottom: 20px; line-height: 1.5; min-height: 48px; }
-  .price-divider { height: 1px; background: var(--border); margin: 0 0 16px; }
-  .price-feats { list-style: none; }
-  .price-feats li { font-size: 13px; color: var(--body); padding: 6px 0; display: flex; gap: 8px; align-items: flex-start; line-height: 1.4; border-bottom: 1px solid rgba(255,255,255,0.04); }
-  .price-feats li:last-child { border-bottom: none; }
-  .price-feats li::before { content: '✓'; color: var(--purple-light); font-weight: 700; flex-shrink: 0; }
-  .price-feats li.highlight { color: var(--green); font-weight: 600; }
-  .price-feats li.highlight::before { color: var(--green); }
-  .price-note { margin-top: 16px; padding: 12px; background: var(--card2); border-radius: 8px; font-size: 12px; color: var(--muted); text-align: center; line-height: 1.4; }
-  .price-note.accent { background: rgba(91,45,171,0.1); border: 1px solid rgba(91,45,171,0.25); color: var(--purple-light); font-weight: 600; }
-
-  /* WP CALLOUT */
-  .wp-callout { background: var(--card2); border: 1px solid rgba(245,158,11,0.3); border-radius: 12px; padding: 20px 24px; margin-bottom: 28px; display: flex; gap: 16px; align-items: flex-start; }
-  .wp-icon { font-size: 24px; flex-shrink: 0; margin-top: 2px; }
-  .wp-title { font-size: 14px; font-weight: 700; color: var(--gold); margin-bottom: 6px; }
-  .wp-body { font-size: 13px; color: var(--muted); line-height: 1.6; }
-
-  /* BUNDLE */
-  .bundle-box { background: linear-gradient(135deg, rgba(91,45,171,0.12) 0%, rgba(142,107,238,0.06) 100%); border: 1px solid rgba(91,45,171,0.35); border-radius: 16px; padding: 28px 32px; margin-bottom: 32px; }
-  .bundle-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--purple-light); margin-bottom: 10px; }
-  .bundle-title { font-size: 22px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
-  .bundle-title span { color: var(--purple-light); }
-  .bundle-desc { font-size: 14px; color: var(--muted); line-height: 1.6; margin-bottom: 20px; max-width: 600px; }
-  .bundle-value { display: inline-flex; align-items: center; gap: 12px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 20px; }
-  .bundle-num { font-size: 26px; font-weight: 700; color: var(--green); font-family: 'DM Mono', monospace; }
-  .bundle-label-sm { font-size: 12px; color: var(--muted); line-height: 1.4; }
-  .bundle-items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
-  .bundle-item { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
-  .bundle-item-title { font-size: 13px; font-weight: 600; color: var(--white); margin-bottom: 4px; }
-  .bundle-item-desc { font-size: 12px; color: var(--muted); line-height: 1.45; }
-
-  /* COMPARE TABLE */
-  .compare-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  .compare-table th { background: var(--card2); color: var(--muted); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+  /* ── COMPARE TABLE ── */
+  .compare-wrap { background: var(--white); border-radius: 16px; overflow: hidden; border: 1px solid var(--border); box-shadow: var(--card-shadow); margin-top: 40px; }
+  .compare-title { padding: 20px 24px 16px; font-size: 18px; font-weight: 700; border-bottom: 1px solid var(--border); }
+  .compare-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .compare-table th { background: var(--purple); color: #fff; font-size: 13px; font-weight: 600; padding: 13px 18px; text-align: left; }
   .compare-table th.c { text-align: center; }
-  .compare-table td { padding: 11px 14px; border-bottom: 1px solid rgba(255,255,255,0.04); vertical-align: middle; }
+  .compare-table td { padding: 13px 18px; border-bottom: 1px solid var(--border); }
   .compare-table td.c { text-align: center; }
-  .compare-table tr:hover td { background: rgba(91,45,171,0.04); }
-  .cyes { color: var(--green); font-weight: 700; }
-  .cno { color: rgba(255,255,255,0.15); }
-  .chighlight td { background: rgba(91,45,171,0.06) !important; }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table tr:hover td { background: #FAFAF9; }
+  .cyes { color: var(--green); font-weight: 700; font-size: 17px; }
+  .cno { color: #CCC; }
+  .crow-hi td { background: rgba(91,45,171,0.04) !important; }
 
-  /* TRUST */
-  .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 32px; }
-  .trust-item { text-align: center; padding: 18px 12px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
-  .trust-icon { font-size: 24px; margin-bottom: 8px; }
-  .trust-title { font-size: 13px; font-weight: 600; color: var(--white); margin-bottom: 4px; }
-  .trust-desc { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  /* ── STATS BAR ── */
+  .stats-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .stat-box { background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 24px 20px; text-align: center; box-shadow: var(--card-shadow); }
+  .stat-num { font-size: 36px; font-weight: 800; letter-spacing: -0.5px; }
+  .stat-num.red { color: var(--red); }
+  .stat-num.gold { color: var(--gold); }
+  .stat-num.green { color: var(--green); }
+  .stat-num.purple { color: var(--purple); }
+  .stat-label { font-size: 14px; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+  .stat-sub { font-size: 12px; font-weight: 600; margin-top: 4px; }
+  .stat-sub.red { color: var(--red); }
+  .stat-sub.gold { color: var(--gold); }
+  .stat-sub.green { color: var(--green); }
 
-  /* CTA */
-  .cta-section { background: linear-gradient(135deg, rgba(91,45,171,0.15) 0%, rgba(142,107,238,0.08) 100%); border: 1px solid rgba(91,45,171,0.3); border-radius: 16px; padding: 36px; text-align: center; margin: 32px 0 0; }
-  .cta-title { font-size: 24px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
-  .cta-sub { font-size: 14px; color: var(--muted); margin-bottom: 24px; }
-  .cta-btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-  .btn-primary { display: inline-block; background: var(--purple); color: #fff; padding: 13px 28px; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none; font-family: 'DM Sans', sans-serif; transition: background 0.2s; }
-  .btn-primary:hover { background: #4A2391; }
-  .btn-outline { display: inline-block; border: 1px solid rgba(91,45,171,0.5); color: var(--purple-light); padding: 12px 26px; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none; font-family: 'DM Sans', sans-serif; transition: all 0.2s; }
-  .btn-outline:hover { background: rgba(91,45,171,0.1); }
+  /* ── TWO COL ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
 
-  /* FOOTER */
-  .report-footer { background: var(--card2); border-top: 1px solid var(--border); padding: 20px 48px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); margin-top: 40px; }
+  /* ── CARDS ── */
+  .card { background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: var(--card-shadow); }
+  .card-title { font-size: 16px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
 
-  @media (max-width: 900px) {
-    .sidebar { display: none; }
-    .main { margin-left: 0; }
-    .content { padding: 24px; }
-    .stat-grid { grid-template-columns: 1fr 1fr; }
-    .two-col, .three-col, .feature-grid, .pricing-grid, .trust-grid, .bundle-items { grid-template-columns: 1fr; }
-    .page-header { padding: 28px 24px; }
+  /* ── ISSUES ── */
+  .issue { display: flex; gap: 14px; padding: 14px 16px; border-radius: 10px; margin-bottom: 10px; }
+  .issue.crit { background: rgba(220,38,38,0.06); border: 1px solid rgba(220,38,38,0.2); }
+  .issue.warn { background: rgba(217,119,6,0.06); border: 1px solid rgba(217,119,6,0.2); }
+  .issue.good { background: rgba(24,169,87,0.06); border: 1px solid rgba(24,169,87,0.2); }
+  .issue-icon { font-size: 18px; flex-shrink: 0; }
+  .issue-title { font-size: 15px; font-weight: 600; color: var(--ink); }
+  .issue-desc { font-size: 14px; color: var(--muted); margin-top: 3px; line-height: 1.5; }
+
+  /* ── QUOTE ── */
+  .quote { background: var(--soft); border-left: 4px solid var(--purple); border-radius: 10px; padding: 16px 20px; margin: 20px 0; }
+  .quote-text { font-size: 15px; color: var(--ink); font-style: italic; line-height: 1.65; }
+  .quote-src { font-size: 12px; color: var(--muted); margin-top: 6px; font-weight: 600; letter-spacing: 0.5px; }
+
+  /* ── GAP ITEMS ── */
+  .gap-item { display: flex; gap: 18px; padding: 20px; background: var(--white); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 12px; box-shadow: var(--card-shadow); }
+  .gap-num { width: 36px; height: 36px; border-radius: 10px; background: var(--soft); border: 1.5px solid var(--border); color: var(--purple); font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .gap-title { font-size: 16px; font-weight: 700; color: var(--ink); margin-bottom: 5px; }
+  .gap-desc { font-size: 14px; color: var(--muted); line-height: 1.6; }
+  .gap-who { font-size: 12px; color: var(--lav); margin-top: 7px; font-weight: 600; }
+
+  /* ── FEATURE GRID ── */
+  .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .feature-card { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 20px; box-shadow: var(--card-shadow); }
+  .feature-icon { font-size: 28px; margin-bottom: 12px; }
+  .feature-title { font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+  .feature-desc { font-size: 14px; color: var(--muted); line-height: 1.55; }
+
+  /* ── WP CALLOUT ── */
+  .wp-callout { background: var(--white); border: 1.5px solid var(--border); border-radius: 16px; padding: 28px 32px; margin-bottom: 40px; box-shadow: var(--card-shadow); }
+  .wp-header { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+  .wp-icon-wrap { width: 48px; height: 48px; border-radius: 12px; background: var(--soft); display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; }
+  .wp-title { font-size: 18px; font-weight: 700; color: var(--ink); }
+  .wp-sub { font-size: 13px; color: var(--purple); font-weight: 600; }
+  .wp-body { font-size: 15px; color: var(--muted); line-height: 1.7; margin-bottom: 20px; }
+  .wp-benefits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .wp-benefit { background: var(--soft); border-radius: 12px; padding: 16px; }
+  .wp-benefit-title { font-size: 14px; font-weight: 700; color: var(--purple); margin-bottom: 5px; }
+  .wp-benefit-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  /* ── COMP TABLE ── */
+  .comp-table-wrap { overflow-x: auto; border-radius: 16px; border: 1px solid var(--border); box-shadow: var(--card-shadow); }
+  .comp-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .comp-table th { background: var(--ink); color: rgba(255,255,255,0.7); font-size: 12px; letter-spacing: 1px; text-transform: uppercase; padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border); font-weight: 600; }
+  .comp-table td { padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--white); vertical-align: middle; }
+  .comp-table tr:hover td { background: var(--soft); }
+  .comp-table tr:last-child td { border-bottom: none; }
+  .t1 { background: rgba(220,38,38,0.1); color: #B91C1C; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; }
+  .t2 { background: rgba(217,119,6,0.1); color: #92400E; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; }
+  .t3 { background: rgba(24,169,87,0.1); color: #065F46; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; }
+  .ck { color: var(--green); font-weight: 700; font-size: 16px; }
+  .cx { color: #CCC; font-size: 16px; }
+  .cp { color: var(--gold); font-weight: 700; font-size: 16px; }
+
+  /* ── REPORT NAV STRIP ── */
+  .report-nav { background: var(--white); border-bottom: 1px solid var(--border); padding: 0 40px; display: flex; gap: 0; overflow-x: auto; position: sticky; top: 53px; z-index: 90; }
+  .report-nav a { font-size: 14px; font-weight: 600; color: var(--muted); padding: 16px 20px; text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; transition: all 0.15s; }
+  .report-nav a:hover { color: var(--purple); }
+  .report-nav a.active { color: var(--purple); border-bottom-color: var(--purple); }
+
+  /* ── REPORT SECTION HEADER ── */
+  .report-section { max-width: 1080px; margin: 0 auto; padding: 64px 40px; }
+  .report-section-header { display: flex; align-items: center; gap: 16px; margin-bottom: 32px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+  .report-num { width: 40px; height: 40px; border-radius: 12px; background: var(--purple); color: #fff; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .report-section-title { font-size: 28px; font-weight: 800; color: var(--ink); letter-spacing: -0.5px; }
+  .report-section-sub { font-size: 15px; color: var(--muted); margin-top: 3px; }
+
+  /* ── TECH FIX LIST ── */
+  .fix-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .fix-item { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; background: var(--soft); border-radius: 10px; font-size: 14px; color: var(--ink); line-height: 1.4; }
+  .fix-num { font-size: 13px; font-weight: 700; color: var(--purple); flex-shrink: 0; min-width: 22px; }
+
+  /* ── TRUST STRIP ── */
+  .trust-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 40px; }
+  .trust-item { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 20px 16px; text-align: center; box-shadow: var(--card-shadow); }
+  .trust-icon { font-size: 28px; margin-bottom: 10px; }
+  .trust-title { font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+  .trust-desc { font-size: 13px; color: var(--muted); line-height: 1.45; }
+
+  /* ── CTA ── */
+  .cta-block { background: var(--purple); border-radius: 20px; padding: 48px; text-align: center; margin-top: 40px; }
+  .cta-title { font-size: 32px; font-weight: 800; color: #fff; letter-spacing: -0.5px; margin-bottom: 12px; }
+  .cta-sub { font-size: 17px; color: rgba(255,255,255,0.75); margin-bottom: 28px; }
+  .cta-btns { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  .btn-white { display: inline-block; background: #fff; color: var(--purple); padding: 14px 30px; border-radius: 12px; font-size: 15px; font-weight: 700; text-decoration: none; transition: opacity 0.2s; }
+  .btn-white:hover { opacity: 0.9; }
+  .btn-ghost { display: inline-block; border: 2px solid rgba(255,255,255,0.5); color: #fff; padding: 12px 28px; border-radius: 12px; font-size: 15px; font-weight: 700; text-decoration: none; transition: all 0.2s; }
+  .btn-ghost:hover { background: rgba(255,255,255,0.1); }
+
+  /* ── FOOTER ── */
+  .footer { background: var(--ink); padding: 24px 40px; display: flex; justify-content: space-between; align-items: center; }
+  .footer-right { font-size: 13px; color: rgba(255,255,255,0.4); }
+
+  /* ── BG ALTERNATES ── */
+  .bg-white { background: var(--white); }
+  .bg-soft { background: var(--soft); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 860px) {
+    .hero-title { font-size: 36px; }
+    .pricing-grid, .two-col, .three-col, .feature-grid, .wp-benefits, .trust-strip, .stats-bar, .fix-list { grid-template-columns: 1fr; }
+    .bundle { grid-template-columns: 1fr; }
+    .section-wrap, .report-section { padding: 48px 24px; }
+    .hero { padding: 48px 24px 40px; }
+    .topbar, .footer { padding: 14px 24px; }
+    .report-nav { padding: 0 24px; }
   }
 </style>
 </head>
 <body>
 
-<!-- SIDEBAR -->
-<nav class="sidebar">
-  <div class="sidebar-logo">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 507.368 160" width="180" height="46" role="img" aria-label="Easley Labs">
-      <circle cx="48.626" cy="109.653" r="4.738" fill="#FFFFFF"/>
-      <path d="M58.385 99.894 L92.684 65.595" fill="none" stroke="#FFFFFF" stroke-width="9.476" stroke-linecap="round"/>
-      <path d="M84.650 50.660 L117.610 41.390 L107.310 74.350 Z" fill="none" stroke="#FFFFFF" stroke-width="4.738" stroke-linejoin="miter" stroke-linecap="square"/>
-      <path d="M154.582 72.49V80.158H166.948V87.286H154.582V95.602H168.568V103H145.348V65.092H168.568V72.49ZM186.01 72.436Q189.196 72.436 191.599 73.732Q194.002 75.028 195.298 77.134V72.868H204.532V103H195.298V98.734Q193.948 100.84 191.545 102.136Q189.142 103.432 185.956 103.432Q182.284 103.432 179.26 101.515Q176.236 99.598 174.481 96.061Q172.726 92.524 172.726 87.88Q172.726 83.236 174.481 79.726Q176.236 76.216 179.26 74.326Q182.284 72.436 186.01 72.436ZM188.71 80.482Q185.956 80.482 184.039 82.453Q182.122 84.424 182.122 87.88Q182.122 91.336 184.039 93.361Q185.956 95.386 188.71 95.386Q191.464 95.386 193.381 93.388Q195.298 91.39 195.298 87.934Q195.298 84.478 193.381 82.48Q191.464 80.482 188.71 80.482ZM209.608 93.118H218.734Q218.896 94.684 220.192 95.656Q221.488 96.628 223.378 96.628Q225.106 96.628 226.051 95.953Q226.996 95.278 226.996 94.198Q226.996 92.902 225.646 92.281Q224.296 91.66 221.272 90.904Q218.032 90.148 215.872 89.311Q213.712 88.474 212.146 86.665Q210.58 84.856 210.58 81.778Q210.58 79.186 212.011 77.053Q213.442 74.92 216.223 73.678Q219.004 72.436 222.838 72.436Q228.508 72.436 231.775 75.244Q235.042 78.052 235.528 82.696H226.996Q226.78 81.13 225.619 80.212Q224.458 79.294 222.568 79.294Q220.948 79.294 220.084 79.915Q219.22 80.536 219.22 81.616Q219.22 82.912 220.597 83.56Q221.974 84.208 224.89 84.856Q228.238 85.72 230.344 86.557Q232.45 87.394 234.043 89.257Q235.636 91.12 235.69 94.252Q235.69 96.898 234.205 98.977Q232.72 101.056 229.939 102.244Q227.158 103.432 223.486 103.432Q219.544 103.432 216.466 102.082Q213.388 100.732 211.606 98.383Q209.824 96.034 209.608 93.118ZM250.594 63.04V103H241.36V63.04ZM285.532 90.148H264.634Q264.85 92.956 266.443 94.441Q268.036 95.926 270.358 95.926Q273.814 95.926 275.164 93.01H284.992Q284.236 95.98 282.265 98.356Q280.294 100.732 277.324 102.082Q274.354 103.432 270.682 103.432Q266.254 103.432 262.798 101.542Q259.342 99.652 257.398 96.142Q255.454 92.632 255.454 87.934Q255.454 83.236 257.371 79.726Q259.288 76.216 262.744 74.326Q266.2 72.436 270.682 72.436Q275.056 72.436 278.458 74.272Q281.86 76.108 283.777 79.51Q285.694 82.912 285.694 87.448Q285.694 88.744 285.532 90.148ZM276.244 85.018Q276.244 82.642 274.624 81.238Q273.004 79.834 270.574 79.834Q268.252 79.834 266.659 81.184Q265.066 82.534 264.688 85.018ZM321.334 72.868 302.434 117.31H292.498L299.41 101.974L287.152 72.868H297.466L304.432 91.714L311.344 72.868Z" fill="#FFFFFF"/>
-      <path d="M355.973 98.308H367.958V103H350.159V67.555H355.973ZM384.125 74.44Q387.44 74.44 389.914 75.741Q392.387 77.041 393.866 78.979V74.899H399.731V103H393.866V98.818Q392.387 100.807 389.837 102.133Q387.287 103.459 384.023 103.459Q380.402 103.459 377.393 101.598Q374.384 99.736 372.625 96.396Q370.865 93.055 370.865 88.822Q370.865 84.589 372.625 81.325Q374.384 78.061 377.419 76.251Q380.453 74.44 384.125 74.44ZM385.349 79.489Q383.105 79.489 381.167 80.586Q379.229 81.682 378.03 83.799Q376.832 85.915 376.832 88.822Q376.832 91.729 378.03 93.922Q379.229 96.115 381.193 97.262Q383.156 98.41 385.349 98.41Q387.593 98.41 389.531 97.288Q391.469 96.166 392.668 93.999Q393.866 91.831 393.866 88.924Q393.866 86.017 392.668 83.875Q391.469 81.733 389.531 80.611Q387.593 79.489 385.349 79.489ZM422.987 74.44Q426.71 74.44 429.719 76.225Q432.728 78.01 434.462 81.3Q436.196 84.589 436.196 88.822Q436.196 93.055 434.462 96.396Q432.728 99.736 429.694 101.598Q426.659 103.459 422.987 103.459Q419.723 103.459 417.199 102.184Q414.674 100.909 413.195 98.92V103H407.381V65.26H413.195V79.081Q414.674 77.041 417.25 75.741Q419.825 74.44 422.987 74.44ZM421.712 79.489Q419.519 79.489 417.556 80.611Q415.592 81.733 414.394 83.875Q413.195 86.017 413.195 88.924Q413.195 91.831 414.394 93.999Q415.592 96.166 417.556 97.288Q419.519 98.41 421.712 98.41Q423.956 98.41 425.919 97.262Q427.883 96.115 429.082 93.922Q430.28 91.729 430.28 88.822Q430.28 85.915 429.082 83.799Q427.883 81.682 425.919 80.586Q423.956 79.489 421.712 79.489ZM440.429 94.381H446.447Q446.6 96.166 448.155 97.364Q449.711 98.563 452.057 98.563Q454.505 98.563 455.857 97.62Q457.208 96.676 457.208 95.197Q457.208 93.616 455.703 92.851Q454.199 92.086 450.935 91.168Q447.773 90.301 445.784 89.485Q443.795 88.669 442.342 86.986Q440.888 85.303 440.888 82.549Q440.888 80.305 442.214 78.444Q443.54 76.582 446.013 75.511Q448.487 74.44 451.7 74.44Q456.494 74.44 459.427 76.863Q462.359 79.285 462.563 83.467H456.749Q456.596 81.58 455.219 80.458Q453.842 79.336 451.496 79.336Q449.201 79.336 447.977 80.203Q446.753 81.07 446.753 82.498Q446.753 83.62 447.569 84.385Q448.385 85.15 449.558 85.584Q450.731 86.017 453.026 86.68Q456.086 87.496 458.049 88.338Q460.013 89.179 461.441 90.811Q462.869 92.443 462.92 95.146Q462.92 97.543 461.594 99.43Q460.268 101.317 457.845 102.388Q455.423 103.459 452.159 103.459Q448.844 103.459 446.218 102.261Q443.591 101.062 442.061 98.997Q440.531 96.931 440.429 94.381Z" fill="#8E6BEE"/>
-    </svg>
+<!-- TOPBAR -->
+<header class="topbar">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 507.368 160" width="160" height="40" role="img" aria-label="Easley Labs">
+    <circle cx="48.626" cy="109.653" r="4.738" fill="#FFFFFF"/>
+    <path d="M58.385 99.894 L92.684 65.595" fill="none" stroke="#FFFFFF" stroke-width="9.476" stroke-linecap="round"/>
+    <path d="M84.650 50.660 L117.610 41.390 L107.310 74.350 Z" fill="none" stroke="#FFFFFF" stroke-width="4.738" stroke-linejoin="miter" stroke-linecap="square"/>
+    <path d="M154.582 72.49V80.158H166.948V87.286H154.582V95.602H168.568V103H145.348V65.092H168.568V72.49ZM186.01 72.436Q189.196 72.436 191.599 73.732Q194.002 75.028 195.298 77.134V72.868H204.532V103H195.298V98.734Q193.948 100.84 191.545 102.136Q189.142 103.432 185.956 103.432Q182.284 103.432 179.26 101.515Q176.236 99.598 174.481 96.061Q172.726 92.524 172.726 87.88Q172.726 83.236 174.481 79.726Q176.236 76.216 179.26 74.326Q182.284 72.436 186.01 72.436ZM188.71 80.482Q185.956 80.482 184.039 82.453Q182.122 84.424 182.122 87.88Q182.122 91.336 184.039 93.361Q185.956 95.386 188.71 95.386Q191.464 95.386 193.381 93.388Q195.298 91.39 195.298 87.934Q195.298 84.478 193.381 82.48Q191.464 80.482 188.71 80.482ZM209.608 93.118H218.734Q218.896 94.684 220.192 95.656Q221.488 96.628 223.378 96.628Q225.106 96.628 226.051 95.953Q226.996 95.278 226.996 94.198Q226.996 92.902 225.646 92.281Q224.296 91.66 221.272 90.904Q218.032 90.148 215.872 89.311Q213.712 88.474 212.146 86.665Q210.58 84.856 210.58 81.778Q210.58 79.186 212.011 77.053Q213.442 74.92 216.223 73.678Q219.004 72.436 222.838 72.436Q228.508 72.436 231.775 75.244Q235.042 78.052 235.528 82.696H226.996Q226.78 81.13 225.619 80.212Q224.458 79.294 222.568 79.294Q220.948 79.294 220.084 79.915Q219.22 80.536 219.22 81.616Q219.22 82.912 220.597 83.56Q221.974 84.208 224.89 84.856Q228.238 85.72 230.344 86.557Q232.45 87.394 234.043 89.257Q235.636 91.12 235.69 94.252Q235.69 96.898 234.205 98.977Q232.72 101.056 229.939 102.244Q227.158 103.432 223.486 103.432Q219.544 103.432 216.466 102.082Q213.388 100.732 211.606 98.383Q209.824 96.034 209.608 93.118ZM250.594 63.04V103H241.36V63.04ZM285.532 90.148H264.634Q264.85 92.956 266.443 94.441Q268.036 95.926 270.358 95.926Q273.814 95.926 275.164 93.01H284.992Q284.236 95.98 282.265 98.356Q280.294 100.732 277.324 102.082Q274.354 103.432 270.682 103.432Q266.254 103.432 262.798 101.542Q259.342 99.652 257.398 96.142Q255.454 92.632 255.454 87.934Q255.454 83.236 257.371 79.726Q259.288 76.216 262.744 74.326Q266.2 72.436 270.682 72.436Q275.056 72.436 278.458 74.272Q281.86 76.108 283.777 79.51Q285.694 82.912 285.694 87.448Q285.694 88.744 285.532 90.148ZM276.244 85.018Q276.244 82.642 274.624 81.238Q273.004 79.834 270.574 79.834Q268.252 79.834 266.659 81.184Q265.066 82.534 264.688 85.018ZM321.334 72.868 302.434 117.31H292.498L299.41 101.974L287.152 72.868H297.466L304.432 91.714L311.344 72.868Z" fill="#FFFFFF"/>
+    <path d="M355.973 98.308H367.958V103H350.159V67.555H355.973ZM384.125 74.44Q387.44 74.44 389.914 75.741Q392.387 77.041 393.866 78.979V74.899H399.731V103H393.866V98.818Q392.387 100.807 389.837 102.133Q387.287 103.459 384.023 103.459Q380.402 103.459 377.393 101.598Q374.384 99.736 372.625 96.396Q370.865 93.055 370.865 88.822Q370.865 84.589 372.625 81.325Q374.384 78.061 377.419 76.251Q380.453 74.44 384.125 74.44ZM385.349 79.489Q383.105 79.489 381.167 80.586Q379.229 81.682 378.03 83.799Q376.832 85.915 376.832 88.822Q376.832 91.729 378.03 93.922Q379.229 96.115 381.193 97.262Q383.156 98.41 385.349 98.41Q387.593 98.41 389.531 97.288Q391.469 96.166 392.668 93.999Q393.866 91.831 393.866 88.924Q393.866 86.017 392.668 83.875Q391.469 81.733 389.531 80.611Q387.593 79.489 385.349 79.489ZM422.987 74.44Q426.71 74.44 429.719 76.225Q432.728 78.01 434.462 81.3Q436.196 84.589 436.196 88.822Q436.196 93.055 434.462 96.396Q432.728 99.736 429.694 101.598Q426.659 103.459 422.987 103.459Q419.723 103.459 417.199 102.184Q414.674 100.909 413.195 98.92V103H407.381V65.26H413.195V79.081Q414.674 77.041 417.25 75.741Q419.825 74.44 422.987 74.44ZM421.712 79.489Q419.519 79.489 417.556 80.611Q415.592 81.733 414.394 83.875Q413.195 86.017 413.195 88.924Q413.195 91.831 414.394 93.999Q415.592 96.166 417.556 97.288Q419.519 98.41 421.712 98.41Q423.956 98.41 425.919 97.262Q427.883 96.115 429.082 93.922Q430.28 91.729 430.28 88.822Q430.28 85.915 429.082 83.799Q427.883 81.682 425.919 80.586Q423.956 79.489 421.712 79.489ZM440.429 94.381H446.447Q446.6 96.166 448.155 97.364Q449.711 98.563 452.057 98.563Q454.505 98.563 455.857 97.62Q457.208 96.676 457.208 95.197Q457.208 93.616 455.703 92.851Q454.199 92.086 450.935 91.168Q447.773 90.301 445.784 89.485Q443.795 88.669 442.342 86.986Q440.888 85.303 440.888 82.549Q440.888 80.305 442.214 78.444Q443.54 76.582 446.013 75.511Q448.487 74.44 451.7 74.44Q456.494 74.44 459.427 76.863Q462.359 79.285 462.563 83.467H456.749Q456.596 81.58 455.219 80.458Q453.842 79.336 451.496 79.336Q449.201 79.336 447.977 80.203Q446.753 81.07 446.753 82.498Q446.753 83.62 447.569 84.385Q448.385 85.15 449.558 85.584Q450.731 86.017 453.026 86.68Q456.086 87.496 458.049 88.338Q460.013 89.179 461.441 90.811Q462.869 92.443 462.92 95.146Q462.92 97.543 461.594 99.43Q460.268 101.317 457.845 102.388Q455.423 103.459 452.159 103.459Q448.844 103.459 446.218 102.261Q443.591 101.062 442.061 98.997Q440.531 96.931 440.429 94.381Z" fill="#8E6BEE"/>
+  </svg>
+  <div class="topbar-right">
+    <strong>Hamad Khan &nbsp;·&nbsp; RHR Plumbing</strong>
+    Prepared by Easley Labs &nbsp;·&nbsp; June 2026
   </div>
-  <div class="sidebar-nav">
-    <div class="nav-label">Report Sections</div>
-    <a href="#exec-summary" class="nav-item active"><div class="nav-dot"></div>Executive Summary</a>
-    <a href="#site-audit" class="nav-item"><div class="nav-dot"></div>Site Audit</a>
-    <a href="#competitors" class="nav-item"><div class="nav-dot"></div>Competitive Landscape</a>
-    <a href="#gap-analysis" class="nav-item"><div class="nav-dot"></div>Gap Analysis</a>
-    <a href="#redesign" class="nav-item"><div class="nav-dot"></div>Redesign Recommendations</a>
-    <a href="#investment" class="nav-item"><div class="nav-dot"></div>Investment Options</a>
-  </div>
-  <div class="sidebar-footer">
-    Prepared by Easley Labs<br/>
-    Confidential · June 2026<br/>
-    nate@easleylabs.com
-  </div>
-</nav>
+</header>
 
-<!-- MAIN -->
-<div class="main">
-  <div class="page-header">
-    <div class="header-badge">&#9889; Website Proposal</div>
-    <div class="page-title">Restore Honor Restoration<br/>&amp; Plumbing — <span>RHRplumbing.com</span></div>
-    <div class="page-subtitle">Full digital presence audit, 25-competitor analysis, gap breakdown, redesign brief, and investment options prepared by Easley Labs.</div>
-    <div class="header-meta">
-      <div class="header-meta-item"><strong>Client:</strong> Hamad Khan / RHR</div>
-      <div class="header-meta-item"><strong>Market:</strong> Metro Denver</div>
-      <div class="header-meta-item"><strong>Platform:</strong> WordPress + Elementor</div>
-      <div class="header-meta-item"><strong>Prepared:</strong> June 2026</div>
-    </div>
-  </div>
-
-  <div class="content">
-
-    <!-- 1. EXEC SUMMARY -->
-    <div class="section" id="exec-summary">
-      <div class="section-header">
-        <div class="section-num">1</div>
-        <div>
-          <div class="section-title">Executive Summary</div>
-          <div class="section-desc">What's working, what's broken, and what the opportunity is</div>
-        </div>
-      </div>
-
-      <div class="stat-grid">
-        <div class="stat-card">
-          <div class="stat-num">4.9&#9733;</div>
-          <div class="stat-label">Google Rating<br/><span style="color:var(--red);font-size:11px;">Not shown on site</span></div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num">12+</div>
-          <div class="stat-label">Services Offered<br/><span style="color:var(--gold);font-size:11px;">Zero priced on site</span></div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num">16</div>
-          <div class="stat-label">Cities Served<br/><span style="color:var(--gold);font-size:11px;">No local SEO pages</span></div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num">$30K</div>
-          <div class="stat-label">Lost to Bad Agencies<br/><span style="color:var(--red);font-size:11px;">Past 12 months</span></div>
-        </div>
-      </div>
-
-      <div class="two-col">
-        <div class="card">
-          <div style="font-size:13px;font-weight:700;color:var(--green);margin-bottom:12px;">&#10003; What's Genuinely Working</div>
-          <div class="issue ok" style="margin-bottom:8px;"><div class="issue-icon">&#11088;</div><div><div class="issue-title">4.9 Google Rating</div><div class="issue-desc">Exceptional trust signal that almost no competitor can match. This is the #1 asset.</div></div></div>
-          <div class="issue ok" style="margin-bottom:8px;"><div class="issue-icon">&#127894;</div><div><div class="issue-title">Veteran-Owned Brand Story</div><div class="issue-desc">"Restore Honor" is a powerful, emotionally resonant name with a real narrative hook.</div></div></div>
-          <div class="issue ok" style="margin-bottom:8px;"><div class="issue-icon">&#128295;</div><div><div class="issue-title">Broad, Comprehensive Services</div><div class="issue-desc">Very few local competitors offer plumbing + restoration + remodeling + HVAC under one roof.</div></div></div>
-          <div class="issue ok"><div class="issue-icon">&#128205;</div><div><div class="issue-title">Wide Denver Coverage</div><div class="issue-desc">16+ service cities listed. Strong geographic footprint for local SEO if built properly.</div></div></div>
-        </div>
-        <div class="card">
-          <div style="font-size:13px;font-weight:700;color:var(--red);margin-bottom:12px;">&#128680; Critical Problems</div>
-          <div class="issue critical" style="margin-bottom:8px;"><div class="issue-icon">&#128128;</div><div><div class="issue-title">Title Tag is "Home -"</div><div class="issue-desc">Broken SEO. Google can't rank a page with no business name in the title. This alone kills search visibility.</div></div></div>
-          <div class="issue critical" style="margin-bottom:8px;"><div class="issue-icon">&#9888;</div><div><div class="issue-title">Images from Staging Server</div><div class="issue-desc">Photos loading from a GoDaddy staging FTP — these will break when that host changes.</div></div></div>
-          <div class="issue critical" style="margin-bottom:8px;"><div class="issue-icon">&#128279;</div><div><div class="issue-title">URL Typo in Navigation</div><div class="issue-desc">"kictchen-remodeling" misspelled in nav URL. Hurts SEO and looks unprofessional.</div></div></div>
-          <div class="issue critical"><div class="issue-icon">&#128065;</div><div><div class="issue-title">4.9 Rating Hidden from Visitors</div><div class="issue-desc">The best trust signal they have is nowhere on the homepage. Competitors display it front and center.</div></div></div>
-        </div>
-      </div>
-
-      <div style="margin-top:16px;" class="two-col">
-        <div class="card">
-          <div style="font-size:13px;font-weight:700;color:var(--gold);margin-bottom:12px;">&#9888; Serious Gaps</div>
-          <div class="issue warning" style="margin-bottom:8px;"><div class="issue-icon">&#128197;</div><div><div class="issue-title">No Online Booking or Scheduling</div><div class="issue-desc">Every major competitor offers instant booking or a lead capture form tied to a calendar.</div></div></div>
-          <div class="issue warning" style="margin-bottom:8px;"><div class="issue-icon">&#128172;</div><div><div class="issue-title">No Live Chat / Emergency Button</div><div class="issue-desc">Water damage is an emergency service. Competitors feature a 24/7 chat widget prominently.</div></div></div>
-          <div class="issue warning"><div class="issue-icon">&#128181;</div><div><div class="issue-title">No Pricing or Estimate Tool</div><div class="issue-desc">Visitors have zero price signals. No tiers, no "starts at," no calculator. Prospects bounce.</div></div></div>
-        </div>
-        <div class="card">
-          <div style="font-size:13px;font-weight:700;color:var(--purple-light);margin-bottom:12px;">&#127919; The Opportunity</div>
-          <p style="font-size:14px;color:var(--body);line-height:1.7;margin-bottom:12px;">RHR has the right brand, the right ratings, and the right story. What's missing is a digital presence that <em>tells that story</em> to the right people at the right moment.</p>
-          <p style="font-size:14px;color:var(--body);line-height:1.7;">A veteran-owned, Denver-local, full-service restoration + plumbing + remodeling company with a 4.9 rating is a unicorn in this market. The rebuild should lead with that story and let the tech do the rest.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- 2. SITE AUDIT -->
-    <div class="section" id="site-audit">
-      <div class="section-header">
-        <div class="section-num">2</div>
-        <div>
-          <div class="section-title">Site Audit — rhrplumbing.com</div>
-          <div class="section-desc">Deep review of current site copy, structure, bugs, and SEO</div>
-        </div>
-      </div>
-
-      <div class="three-col" style="margin-bottom:20px;">
-        <div class="card-sm">
-          <div style="font-size:11px;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:1px;">Platform</div>
-          <div style="font-size:14px;color:var(--white);font-weight:600;">WordPress + Elementor 4.1</div>
-          <div style="font-size:12px;color:var(--muted);margin-top:4px;">Font Display: Swap · Google Fonts enabled</div>
-        </div>
-        <div class="card-sm">
-          <div style="font-size:11px;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:1px;">SEO Title Tag</div>
-          <div style="font-size:14px;color:var(--red);font-weight:600;">"Home -"</div>
-          <div style="font-size:12px;color:var(--muted);margin-top:4px;">Broken — no business name in title</div>
-        </div>
-        <div class="card-sm">
-          <div style="font-size:11px;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:1px;">Tracking</div>
-          <div style="font-size:14px;color:var(--green);font-weight:600;">GTM Installed</div>
-          <div style="font-size:12px;color:var(--muted);margin-top:4px;">Google Tag Manager present &#10003;</div>
-        </div>
-      </div>
-
-      <div class="quote-callout">
-        <div class="quote-text">Current H1: "Restore Honor Restoration and Plumbing Serving Residential and Commercial in Metro Denver"</div>
-        <div class="quote-source">rhrplumbing.com homepage · verbatim</div>
-      </div>
-
-      <div style="margin-top:20px;">
-        <div style="font-size:14px;font-weight:600;color:var(--white);margin-bottom:12px;">Page Structure Analysis</div>
-        <div class="issue warning"><div class="issue-icon">&#128203;</div><div><div class="issue-title">Duplicate Content Block</div><div class="issue-desc">The "Thinking of Rebuilding or Renovating?" section appears word-for-word twice on the homepage. Google penalizes duplicate content.</div></div></div>
-        <div class="issue critical"><div class="issue-icon">&#128444;</div><div><div class="issue-title">External Staging Image Host</div><div class="issue-desc">Multiple images load from a GoDaddy staging server. These are not hosted on the live domain and will eventually break.</div></div></div>
-        <div class="issue warning"><div class="issue-icon">&#128222;</div><div><div class="issue-title">Two Different Phone Numbers Listed</div><div class="issue-desc">303-808-8499 and 983-888-9990 appear inconsistently. Google My Business citation consistency is critical for local SEO.</div></div></div>
-        <div class="issue warning"><div class="issue-icon">&#128279;</div><div><div class="issue-title">Navigation URL Typo: "kictchen-remodeling"</div><div class="issue-desc">Misspelled slug in the Kitchen Remodeling nav link. Hurts SEO and looks unprofessional to sharp-eyed visitors.</div></div></div>
-        <div class="issue critical"><div class="issue-icon">&#11088;</div><div><div class="issue-title">4.9 Google Rating Not Displayed</div><div class="issue-desc">Their strongest trust signal exists nowhere on the homepage. No review widget, no star display, no testimonial quotes.</div></div></div>
-        <div class="issue ok"><div class="issue-icon">&#128506;</div><div><div class="issue-title">16 Service Cities Listed</div><div class="issue-desc">Good foundation for local SEO. With individual city landing pages, this drives significant organic traffic.</div></div></div>
-      </div>
-
-      <div style="margin-top:24px;">
-        <div style="font-size:14px;font-weight:600;color:var(--white);margin-bottom:12px;">Missing Conversion Elements</div>
-        <div class="two-col">
-          <div class="card-sm">
-            <div style="font-size:13px;font-weight:600;color:var(--red);margin-bottom:8px;">&#10007; Not Present</div>
-            <ul style="font-size:13px;color:var(--muted);line-height:2.1;list-style:none;">
-              <li>&#10007; Online booking / scheduling widget</li>
-              <li>&#10007; Live chat or emergency chat popup</li>
-              <li>&#10007; Pricing tiers or "starts at" pricing</li>
-              <li>&#10007; Project cost estimator/calculator</li>
-              <li>&#10007; Before/after photo gallery</li>
-              <li>&#10007; IICRC certification badge</li>
-              <li>&#10007; Veteran-Owned trust badge (prominent)</li>
-              <li>&#10007; Insurance direct billing call-to-action</li>
-              <li>&#10007; Video on homepage</li>
-              <li>&#10007; Neighborhood/city SEO landing pages</li>
-            </ul>
-          </div>
-          <div class="card-sm">
-            <div style="font-size:13px;font-weight:600;color:var(--green);margin-bottom:8px;">&#10003; Already Has</div>
-            <ul style="font-size:13px;color:var(--muted);line-height:2.1;list-style:none;">
-              <li>&#10003; Google Tag Manager installed</li>
-              <li>&#10003; Phone number prominent in header</li>
-              <li>&#10003; Meta description (needs improvement)</li>
-              <li>&#10003; Service icon grid on homepage</li>
-              <li>&#10003; 16 cities listed</li>
-              <li>&#10003; IICRC standards mentioned in copy</li>
-              <li>&#10003; Insurance documentation section</li>
-              <li>&#10003; Embedded Google Map</li>
-              <li>&#10003; 24/7 emergency language in headline</li>
-              <li>&#10003; Photo gallery (real project photos)</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 3. COMPETITIVE LANDSCAPE -->
-    <div class="section" id="competitors">
-      <div class="section-header">
-        <div class="section-num">3</div>
-        <div>
-          <div class="section-title">Competitive Landscape</div>
-          <div class="section-desc">25 competitors analyzed across Denver plumbing, water damage, and restoration</div>
-        </div>
-      </div>
-
-      <div style="margin-bottom:16px;font-size:13px;color:var(--muted);">Tier 1 = National franchise / dominant local brand. Tier 2 = Established local competitor. Tier 3 = Emerging/similar footprint to RHR.</div>
-
-      <div style="overflow-x:auto;border-radius:12px;border:1px solid var(--border);">
-        <table class="comp-table">
-          <thead>
-            <tr>
-              <th>Company</th><th>Tier</th><th>Review Widget</th><th>Online Booking</th><th>Live Chat</th><th>Pricing</th><th>Blog/SEO</th><th>Vet-Owned</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td style="color:var(--white);font-weight:600;">SERVPRO Denver</td><td><span class="tier-badge tier-1">Tier 1</span></td><td class="check">&#10003;</td><td class="check">&#10003;</td><td class="check">&#10003;</td><td class="partial">~</td><td class="check">&#10003;</td><td class="cross">&#10007;</td></tr>
-            <tr><td style="color:var(--white);font-weight:600;">ServiceMaster Denver</td><td><span class="tier-badge tier-1">Tier 1</span></td><td class="check">&#10003;</td><td class="check">&#10003;</td><td class="check">&#10003;</td><td class="cross">&#10007;</td><td class="check">&#10003;</td><td class="cross">&#10007;</td></tr>
-            <tr><td style="color:var(--white);font-weight:600;">Roto-Rooter Denver</td><td><span class="tier-badge tier-1">Tier 1</span></td><td class="check">&#10003;</td><td class="check">&#10003;</td><td class="check">&#10003;</td><td class="partial">~</td><td class="check">&#10003;</td><td class="cross">&#10007;</td></tr>
-            <tr><td style="color:var(--white);font-weight:600;">Abbotts Cleanup &amp; Restoration</td><td><span class="tier-badge tier-2">Tier 2</span></td><td class="check">&#10003;</td><td class="check">&#10003;</td><td class="partial">~</td><td class="cross">&#10007;</td><td class="partial">~</td><td class="cross">&#10007;</td></tr>
-            <tr><td style="color:var(--white);font-weight:600;">ATI Restoration Denver</td><td><span class="tier-badge tier-2">Tier 2</span></td><td class="check">&#10003;</td><td class="check">&#10003;</td><td class="cross">&#10007;</td><td class="cross">&#10007;</td><td class="check">&#10003;</td><td class="cross">&#10007;</td></tr>
-            <tr><td style="color:var(--white);font-weight:600;">PuroClean Denver</td><td><span class="tier-badge tier-1">Tier 1</span></td><td class="check">&#10003;</td><td class="check">&#10003;</td><td class="check">&#10003;</td><td class="cross">&#10007;</td><td class="check">&#10003;</td><td class="cross">&#10007;</td></tr>
-            <tr><td style="color:var(--white);font-weight:600;">FBC Remodel Denver</td><td><span class="tier-badge tier-2">Tier 2</span></td><td class="check">&#10003;</td><td class="check">&#10003;</td><td class="partial">~</td><td class="check">&#10003;</td><td class="check">&#10003;</td><td class="cross">&#10007;</td></tr>
-            <tr><td style="color:var(--white);font-weight:600;">Paul Davis Restoration Denver</td><td><span class="tier-badge tier-1">Tier 1</span></td><td class="check">&#10003;</td><td class="check">&#10003;</td><td class="check">&#10003;</td><td class="cross">&#10007;</td><td class="check">&#10003;</td><td class="cross">&#10007;</td></tr>
-            <tr><td style="color:var(--white);font-weight:600;">Team Dave Logan</td><td><span class="tier-badge tier-2">Tier 2</span></td><td class="check">&#10003;</td><td class="check">&#10003;</td><td class="partial">~</td><td class="cross">&#10007;</td><td class="check">&#10003;</td><td class="cross">&#10007;</td></tr>
-            <tr><td style="color:var(--white);font-weight:600;">Stonebridge Builders Denver</td><td><span class="tier-badge tier-2">Tier 2</span></td><td class="check">&#10003;</td><td class="partial">~</td><td class="cross">&#10007;</td><td class="cross">&#10007;</td><td class="partial">~</td><td class="check">&#10003;</td></tr>
-            <tr><td style="color:var(--white);font-weight:600;">Pure Restore Colorado</td><td><span class="tier-badge tier-2">Tier 2</span></td><td class="check">&#10003;</td><td class="partial">~</td><td class="cross">&#10007;</td><td class="cross">&#10007;</td><td class="partial">~</td><td class="cross">&#10007;</td></tr>
-            <tr><td style="color:var(--white);font-weight:600;">Rytech Restoration Denver</td><td><span class="tier-badge tier-2">Tier 2</span></td><td class="check">&#10003;</td><td class="check">&#10003;</td><td class="cross">&#10007;</td><td class="cross">&#10007;</td><td class="check">&#10003;</td><td class="cross">&#10007;</td></tr>
-            <tr><td style="color:var(--white);font-weight:600;">Rainbow International Denver</td><td><span class="tier-badge tier-1">Tier 1</span></td><td class="check">&#10003;</td><td class="check">&#10003;</td><td class="partial">~</td><td class="cross">&#10007;</td><td class="check">&#10003;</td><td class="cross">&#10007;</td></tr>
-            <tr><td style="color:var(--white);font-weight:600;">Drain Right Plumbing</td><td><span class="tier-badge tier-3">Tier 3</span></td><td class="partial">~</td><td class="partial">~</td><td class="cross">&#10007;</td><td class="cross">&#10007;</td><td class="partial">~</td><td class="cross">&#10007;</td></tr>
-            <tr><td style="color:var(--white);font-weight:600;">Regal Restoration Denver</td><td><span class="tier-badge tier-3">Tier 3</span></td><td class="partial">~</td><td class="partial">~</td><td class="cross">&#10007;</td><td class="cross">&#10007;</td><td class="cross">&#10007;</td><td class="cross">&#10007;</td></tr>
-            <tr><td style="color:var(--gold);font-weight:700;">RHR Plumbing (Current)</td><td><span class="tier-badge tier-3">Tier 3</span></td><td class="cross">&#10007;</td><td class="cross">&#10007;</td><td class="cross">&#10007;</td><td class="cross">&#10007;</td><td class="cross">&#10007;</td><td class="partial">~</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div style="font-size:12px;color:var(--muted);margin-top:10px;">&#10003; Present &nbsp;·&nbsp; ~ Partial/Basic &nbsp;·&nbsp; &#10007; Missing</div>
-    </div>
-
-    <!-- 4. GAP ANALYSIS -->
-    <div class="section" id="gap-analysis">
-      <div class="section-header">
-        <div class="section-num">4</div>
-        <div>
-          <div class="section-title">Gap Analysis</div>
-          <div class="section-desc">What the top competitors have that RHR doesn't — ranked by conversion impact</div>
-        </div>
-      </div>
-
-      <div class="gap-item"><div class="gap-num">1</div><div><div class="gap-title">Google Review Widget on Homepage</div><div class="gap-desc">Every Tier 1 and most Tier 2 competitors display their Google star rating prominently. RHR's 4.9 is better than nearly all of them — but nobody can see it. This is the single highest-impact fix.</div><div class="gap-who">Who does it: SERVPRO · ServiceMaster · Abbotts · ATI · PuroClean · Paul Davis</div></div></div>
-      <div class="gap-item"><div class="gap-num">2</div><div><div class="gap-title">Online Booking / Instant Lead Capture</div><div class="gap-desc">Competitors with online scheduling convert 2–3x more leads from Google traffic. When someone's pipe is bursting at 11pm, they won't call — they'll book online. RHR loses those leads entirely.</div><div class="gap-who">Who does it: SERVPRO · Roto-Rooter · FBC Remodel · Team Dave Logan · Rytech</div></div></div>
-      <div class="gap-item"><div class="gap-num">3</div><div><div class="gap-title">Fixed SEO Title Tag</div><div class="gap-desc">"Home -" is the page title Google displays in search results. Fixing this to "RHR Plumbing | Water Damage Restoration Denver | Veteran-Owned" could move rankings within 30 days.</div><div class="gap-who">Impact: Immediate ranking improvement · Zero design change required</div></div></div>
-      <div class="gap-item"><div class="gap-num">4</div><div><div class="gap-title">Veteran-Owned Trust Badge (Prominent)</div><div class="gap-desc">"Restore Honor" is an incredible brand name with a story. Only one competitor (Stonebridge Builders) actively leads with veteran-owned status — RHR should own that positioning hard in Denver.</div><div class="gap-who">Differentiation angle: Nobody else pairs Vet-Owned + full-service restoration + plumbing</div></div></div>
-      <div class="gap-item"><div class="gap-num">5</div><div><div class="gap-title">Insurance Direct Billing CTA</div><div class="gap-desc">ServiceMaster and Pure Restore both lead with "We work with your insurance company." This removes the biggest objection in water damage calls. RHR mentions it once at the bottom — it should be in the hero.</div><div class="gap-who">Who leads with it: ServiceMaster · Pure Restore · SERVPRO · Roto-Rooter</div></div></div>
-      <div class="gap-item"><div class="gap-num">6</div><div><div class="gap-title">Before/After Project Gallery</div><div class="gap-desc">RHR has real project photos. But a before/after slider showing the transformation is one of the highest-converting elements for any restoration/remodeling business.</div><div class="gap-who">Who does it well: Abbotts · Colorado Western · FBC Remodel</div></div></div>
-      <div class="gap-item"><div class="gap-num">7</div><div><div class="gap-title">City/Neighborhood SEO Landing Pages</div><div class="gap-desc">RHR lists 16 cities but has no individual landing pages. Competitors rank on page 1 for "water damage Aurora CO" and "plumber Parker CO" by having dedicated content pages.</div><div class="gap-who">Quick win: Aurora, Parker, Centennial, Littleton, Highlands Ranch</div></div></div>
-      <div class="gap-item"><div class="gap-num">8</div><div><div class="gap-title">Blog / Content Marketing for SEO</div><div class="gap-desc">Zero content pages means zero organic traffic from informational searches. Queries like "how much does mold remediation cost in Denver" drive thousands of monthly searches — all going to competitors.</div><div class="gap-who">Quick win: 4–6 high-intent articles covering RHR's core services</div></div></div>
-    </div>
-
-    <!-- 5. REDESIGN RECOMMENDATIONS -->
-    <div class="section" id="redesign">
-      <div class="section-header">
-        <div class="section-num">5</div>
-        <div>
-          <div class="section-title">Redesign Recommendations</div>
-          <div class="section-desc">What the new RHR site should include, feel like, and do</div>
-        </div>
-      </div>
-
-      <div class="quote-callout">
-        <div class="quote-text">Proposed Hero Headline: "Denver's Veteran-Owned Restoration Team. We Show Up When Everything Goes Wrong."</div>
-        <div class="quote-source">Easley Labs concept · Replaces current generic H1</div>
-      </div>
-
-      <div class="feature-grid" style="margin-top:20px;">
-        <div class="feature-card"><div class="feature-icon">&#9889;</div><div class="feature-title">Emergency Response Bar</div><div class="feature-desc">Sticky top bar: "24/7 Emergency Line: 303-808-8499 · On Our Way in 60 Minutes." Never disappears on scroll.</div></div>
-        <div class="feature-card"><div class="feature-icon">&#11088;</div><div class="feature-title">Live Review Widget</div><div class="feature-desc">Embedded Google Reviews widget showing the 4.9 rating with real reviews cycling below the hero.</div></div>
-        <div class="feature-card"><div class="feature-icon">&#127894;</div><div class="feature-title">Veteran-Owned Hero Badge</div><div class="feature-desc">Military star badge in the hero. "Veteran-Owned · Veteran-Operated · Proudly Serving Denver." Impossible to miss.</div></div>
-        <div class="feature-card"><div class="feature-icon">&#128737;</div><div class="feature-title">Insurance Direct Billing CTA</div><div class="feature-desc">"We handle your insurance claim directly — so you don't have to fight for it." Removes the #1 objection.</div></div>
-        <div class="feature-card"><div class="feature-icon">&#128248;</div><div class="feature-title">Before/After Slider Gallery</div><div class="feature-desc">Interactive before/after gallery using real RHR project photos. Nothing converts restoration leads better.</div></div>
-        <div class="feature-card"><div class="feature-icon">&#129518;</div><div class="feature-title">Project Cost Estimator</div><div class="feature-desc">"What are you dealing with?" → water damage / mold / remodel / plumbing → estimated range + free assessment CTA.</div></div>
-        <div class="feature-card"><div class="feature-icon">&#128197;</div><div class="feature-title">Instant Booking / Lead Form</div><div class="feature-desc">Calendar widget or Calendly integration. Captures leads at 2am when phones go unanswered.</div></div>
-        <div class="feature-card"><div class="feature-icon">&#128205;</div><div class="feature-title">City Landing Pages</div><div class="feature-desc">Dedicated pages for Aurora, Parker, Centennial, Littleton, Highlands Ranch — each targeting local search queries.</div></div>
-        <div class="feature-card"><div class="feature-icon">&#9997;</div><div class="feature-title">SEO Blog Posts</div><div class="feature-desc">"How much does water damage restoration cost in Denver?" · "Signs of hidden mold." High-intent content that ranks.</div></div>
-      </div>
-
-      <div style="margin-top:24px;" class="card">
-        <div style="font-size:14px;font-weight:600;color:var(--white);margin-bottom:16px;">Immediate Technical Fixes (Before Launch)</div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-          <div style="font-size:13px;color:var(--body);line-height:1.9;">
-            <span style="color:var(--red);">1.</span> Fix title tag → "RHR | Water Damage &amp; Plumbing Denver | Veteran-Owned"<br/>
-            <span style="color:var(--red);">2.</span> Migrate all images from staging FTP to live domain<br/>
-            <span style="color:var(--red);">3.</span> Fix kitchen-remodeling URL slug typo<br/>
-            <span style="color:var(--red);">4.</span> Remove duplicate homepage content block
-          </div>
-          <div style="font-size:13px;color:var(--body);line-height:1.9;">
-            <span style="color:var(--gold);">5.</span> Standardize phone number (pick one, use consistently)<br/>
-            <span style="color:var(--gold);">6.</span> Add Google review schema markup<br/>
-            <span style="color:var(--gold);">7.</span> Add IICRC certification image to site<br/>
-            <span style="color:var(--gold);">8.</span> Clean Facebook page of prior bad agency content
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 6. INVESTMENT OPTIONS -->
-    <div class="section" id="investment">
-      <div class="section-header">
-        <div class="section-num">6</div>
-        <div>
-          <div class="section-title">Investment Options</div>
-          <div class="section-desc">Three clear tiers. Fixed price. You own everything.</div>
-        </div>
-      </div>
-
-      <div class="wp-callout">
-        <div class="wp-icon">&#128295;</div>
-        <div>
-          <div class="wp-title">Why we recommend the Growth System for a WordPress build</div>
-          <div class="wp-body">WordPress is the right platform for RHR — flexible, widely supported, and easy to manage long-term. But WordPress out of the box doesn't rank. It needs proper SEO plugin configuration (RankMath/Yoast), schema markup, page speed optimization, and ongoing content to compete against national franchises. The Growth System builds all of that in from day one — the site, the content, and the monitoring. Without it, you're rebuilding the same problem six months later.</div>
-        </div>
-      </div>
-
-      <div class="pricing-grid">
-        <!-- TIER 1 -->
-        <div class="price-card">
-          <div class="price-tier">Tier 1</div>
-          <div class="price-name">Audit Fix</div>
-          <div class="price-hook">Stop the Bleeding</div>
-          <div class="price-amount">$1,500 <span>/ fixed</span></div>
-          <div class="price-sub">Fix what's broken on the current site. No rebuild — just repair the damage costing you rankings and trust.</div>
-          <div class="price-divider"></div>
-          <ul class="price-feats">
-            <li>Fix broken title tag — real SEO title</li>
-            <li>Migrate images off staging server</li>
-            <li>Fix URL typo in navigation</li>
-            <li>Remove duplicate homepage content</li>
-            <li>Standardize phone number sitewide</li>
-            <li>Add Google review widget (show your 4.9)</li>
-            <li>Add Veteran-Owned + IICRC trust badges</li>
-            <li>Google Business Profile citation cleanup</li>
-          </ul>
-          <div class="price-note">Best for a fast win before committing to more.</div>
-        </div>
-
-        <!-- TIER 2 -->
-        <div class="price-card">
-          <div class="price-tier">Tier 2</div>
-          <div class="price-name">Full Rebuild</div>
-          <div class="price-hook">Industry-Standard Site</div>
-          <div class="price-amount">$3,000 <span>/ fixed</span></div>
-          <div class="price-sub">A complete redesign benchmarked against the competitors currently beating you in search — built to convert.</div>
-          <div class="price-divider"></div>
-          <ul class="price-feats">
-            <li>Everything in Tier 1, plus:</li>
-            <li>Full WordPress redesign, mobile-first</li>
-            <li>Online booking + lead capture system</li>
-            <li>Interactive project cost estimator</li>
-            <li>Before/after project gallery</li>
-            <li>Testimonials section with names + stars</li>
-            <li>Emergency bar + insurance billing CTA</li>
-            <li>5 city SEO landing pages</li>
-            <li>Handoff training — you own the code</li>
-          </ul>
-          <div class="price-note">Matches what the winners have — at a fraction of agency pricing.</div>
-        </div>
-
-        <!-- TIER 3 — RECOMMENDED -->
-        <div class="price-card featured">
-          <div class="price-ribbon gold">&#9733; Recommended</div>
-          <div class="price-tier">Tier 3</div>
-          <div class="price-name">Growth System</div>
-          <div class="price-hook">Rebuild + Content + Defense</div>
-          <div class="price-amount">$5,000 <span>/ fixed</span></div>
-          <div class="price-sub">The complete build — with the SEO foundation, outreach system, and reputation defense that makes a WordPress site actually perform.</div>
-          <div class="price-divider"></div>
-          <ul class="price-feats">
-            <li>Everything in Tier 2, plus:</li>
-            <li>10+ city SEO landing pages</li>
-            <li>WordPress SEO full configuration (RankMath + schema)</li>
-            <li>Outreach email templates + sequences</li>
-            <li>Re-engagement forms for past customers</li>
-            <li>Review-bombing defense + filing removals</li>
-            <li>Response templates for fake reviews</li>
-            <li>Proactive review generation system</li>
-            <li>6 SEO blog articles (high-intent, Denver-specific)</li>
-            <li>30-post social cleanup pack</li>
-            <li class="highlight">3 months local SEO monitoring — FREE</li>
-          </ul>
-          <div class="price-note accent">Includes $900 in free local SEO monitoring</div>
-        </div>
-      </div>
-
-      <!-- BUNDLE -->
-      <div class="bundle-box">
-        <div class="bundle-label">Khan Construction + RHR · Growth System on Both</div>
-        <div class="bundle-title">Build both sites on the Growth System.<br/><span>Get 3 months local SEO free on each.</span></div>
-        <div class="bundle-desc">Growth System on RHR + Growth System on Khan Construction = 3 months of local SEO monitoring included for both sites at no additional cost.</div>
-        <div class="bundle-value">
-          <div class="bundle-num">$1,800</div>
-          <div class="bundle-label-sm">value included free<br/>3 months × 2 sites</div>
-        </div>
-        <div class="bundle-items">
-          <div class="bundle-item"><div class="bundle-item-title">Monthly Rankings Report</div><div class="bundle-item-desc">Where each site ranks for target keywords — you see movement, not just a screenshot.</div></div>
-          <div class="bundle-item"><div class="bundle-item-title">Google Business Monitoring</div><div class="bundle-item-desc">Flags changes to your GBP — reviews, edits, anything that could hurt local rank.</div></div>
-          <div class="bundle-item"><div class="bundle-item-title">Citation Consistency</div><div class="bundle-item-desc">Watches for name, address, and phone inconsistencies across directories that hurt local SEO.</div></div>
-        </div>
-      </div>
-
-      <!-- COMPARISON TABLE -->
-      <div style="overflow-x:auto;border-radius:12px;border:1px solid var(--border);margin-bottom:32px;">
-        <table class="compare-table">
-          <thead>
-            <tr>
-              <th>What You Get</th>
-              <th class="c">Tier 1 · $1,500</th>
-              <th class="c">Tier 2 · $3,000</th>
-              <th class="c">Tier 3 · $5,000</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>Technical fixes + SEO title/meta</td><td class="c cyes">&#10003;</td><td class="c cyes">&#10003;</td><td class="c cyes">&#10003;</td></tr>
-            <tr><td>Google review widget + trust badges</td><td class="c cyes">&#10003;</td><td class="c cyes">&#10003;</td><td class="c cyes">&#10003;</td></tr>
-            <tr><td>GBP citation cleanup</td><td class="c cyes">&#10003;</td><td class="c cyes">&#10003;</td><td class="c cyes">&#10003;</td></tr>
-            <tr><td>Full WordPress redesign (mobile-first)</td><td class="c cno">—</td><td class="c cyes">&#10003;</td><td class="c cyes">&#10003;</td></tr>
-            <tr><td>Online booking + cost estimator</td><td class="c cno">—</td><td class="c cyes">&#10003;</td><td class="c cyes">&#10003;</td></tr>
-            <tr><td>Before/after gallery + testimonials</td><td class="c cno">—</td><td class="c cyes">&#10003;</td><td class="c cyes">&#10003;</td></tr>
-            <tr><td>City SEO landing pages</td><td class="c cno">—</td><td class="c" style="color:var(--body);">5 pages</td><td class="c" style="color:var(--body);">10+ pages</td></tr>
-            <tr><td>WordPress SEO config (RankMath + schema)</td><td class="c cno">—</td><td class="c cno">—</td><td class="c cyes">&#10003;</td></tr>
-            <tr><td>Outreach email campaigns + forms</td><td class="c cno">—</td><td class="c cno">—</td><td class="c cyes">&#10003;</td></tr>
-            <tr><td>Review-bombing defense + removals</td><td class="c cno">—</td><td class="c cno">—</td><td class="c cyes">&#10003;</td></tr>
-            <tr><td>6 SEO blog articles + social cleanup</td><td class="c cno">—</td><td class="c cno">—</td><td class="c cyes">&#10003;</td></tr>
-            <tr class="chighlight"><td>3 months local SEO monitoring (free)</td><td class="c cno">—</td><td class="c cno">—</td><td class="c" style="color:var(--purple-light);font-weight:700;">&#10003; Included</td></tr>
-            <tr><td>Delivery timeline</td><td class="c" style="color:var(--muted);">3–4 wks</td><td class="c" style="color:var(--muted);">3–4 wks</td><td class="c" style="color:var(--muted);">4–5 wks</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <!-- TRUST -->
-      <div class="trust-grid">
-        <div class="trust-item"><div class="trust-icon">&#128274;</div><div class="trust-title">You own everything</div><div class="trust-desc">Code, domain, content. Walk away and it all still works.</div></div>
-        <div class="trust-item"><div class="trust-icon">&#128181;</div><div class="trust-title">Fixed price</div><div class="trust-desc">No hourly billing, no scope creep invoices.</div></div>
-        <div class="trust-item"><div class="trust-icon">&#128203;</div><div class="trust-title">Milestone payments</div><div class="trust-desc">See results before the next payment is due.</div></div>
-        <div class="trust-item"><div class="trust-icon">&#9889;</div><div class="trust-title">Start in 48 hours</div><div class="trust-desc">Agreement same day you choose a tier.</div></div>
-      </div>
-
-      <!-- CTA -->
-      <div class="cta-section">
-        <div class="cta-title">Ready to build something that lasts?</div>
-        <div class="cta-sub">Reply to get started or book a call — we can have the agreement over same day.</div>
-        <div class="cta-btns">
-          <a href="mailto:nate@easleylabs.com?subject=RHR — Let's Get Started" class="btn-primary">Get Started → nate@easleylabs.com</a>
-          <a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ3QQRlHncigH-vHUa-uzBWqrnr0-EIDgebi8w5IvDarz2EZl65xm8ija3WTbB0csHHG0bXELjq4" target="_blank" class="btn-outline">Book a Call</a>
-        </div>
-      </div>
-    </div>
-
-  </div>
-
-  <div class="report-footer">
-    <div>
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 507.368 160" width="110" height="28" style="vertical-align:middle;margin-right:8px;" role="img" aria-label="Easley Labs">
-        <circle cx="48.626" cy="109.653" r="4.738" fill="#FFFFFF"/>
-        <path d="M58.385 99.894 L92.684 65.595" fill="none" stroke="#FFFFFF" stroke-width="9.476" stroke-linecap="round"/>
-        <path d="M84.650 50.660 L117.610 41.390 L107.310 74.350 Z" fill="none" stroke="#FFFFFF" stroke-width="4.738" stroke-linejoin="miter" stroke-linecap="square"/>
-        <path d="M154.582 72.49V80.158H166.948V87.286H154.582V95.602H168.568V103H145.348V65.092H168.568V72.49Z" fill="#FFFFFF"/>
-        <path d="M355.973 98.308H367.958V103H350.159V67.555H355.973Z" fill="#8E6BEE"/>
-      </svg>
-      Prepared by Easley Labs · Confidential · June 2026
-    </div>
-    <div>nate@easleylabs.com · easleylabs.com</div>
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Website Proposal &amp; Research Report</div>
+  <h1 class="hero-title">You have a 4.9 rating.<br/><span>Your site isn't showing it.</span></h1>
+  <p class="hero-sub">We audited your site, analyzed 25 competitors, and mapped every gap. Below is what we found — and exactly what it takes to fix it.</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item"><strong>Restore Honor Restoration &amp; Plumbing</strong>rhrplumbing.com</div>
+    <div class="hero-meta-item"><strong>Market</strong>Metro Denver</div>
+    <div class="hero-meta-item"><strong>Platform</strong>WordPress + Elementor</div>
+    <div class="hero-meta-item"><strong>Report Date</strong>June 2026</div>
   </div>
 </div>
 
+<!-- REPORT NAV -->
+<nav class="report-nav">
+  <a href="#pricing" class="active">Investment Options</a>
+  <a href="#summary">Summary</a>
+  <a href="#audit">Site Audit</a>
+  <a href="#competitors">Competitors</a>
+  <a href="#gaps">Gap Analysis</a>
+  <a href="#redesign">Redesign Plan</a>
+  <a href="#wordpress">WordPress + SEO</a>
+</nav>
+
+<!-- ════════════════════════════════════════════════════
+     PRICING — FIRST
+════════════════════════════════════════════════════ -->
+<div id="pricing" class="bg-white">
+  <div class="section-wrap">
+    <div class="section-eyebrow">Investment Options</div>
+    <h2 class="section-title">Three clear paths.<br/>You pick the pace.</h2>
+    <p class="section-sub">Fixed price. No hourly billing. No lock-in. You own everything we build from day one.</p>
+
+    <div class="pricing-grid">
+
+      <!-- TIER 1 -->
+      <div class="tier-card">
+        <div class="tier-label">Tier 1</div>
+        <div class="tier-name">Audit Fix</div>
+        <div class="tier-hook">Stop the Bleeding</div>
+        <div class="tier-price">$1,500 <sub>fixed</sub></div>
+        <div class="tier-desc">Fix what's broken on the current site. No rebuild — just repair the damage costing you rankings and trust right now.</div>
+        <div class="tier-hr"></div>
+        <ul class="tier-feats">
+          <li>Fix broken title tag — real SEO title</li>
+          <li>Migrate images off staging server</li>
+          <li>Fix URL typo in navigation</li>
+          <li>Remove duplicate homepage content</li>
+          <li>Standardize phone number sitewide</li>
+          <li>Add Google review widget (show your 4.9)</li>
+          <li>Add Veteran-Owned + IICRC trust badges</li>
+          <li>Google Business Profile citation cleanup</li>
+        </ul>
+        <div class="tier-note">Best for a fast win before committing to a full rebuild.</div>
+      </div>
+
+      <!-- TIER 2 -->
+      <div class="tier-card">
+        <div class="tier-label">Tier 2</div>
+        <div class="tier-name">Full Rebuild</div>
+        <div class="tier-hook">Industry-Standard Site</div>
+        <div class="tier-price">$3,000 <sub>fixed</sub></div>
+        <div class="tier-desc">Complete redesign in WordPress, benchmarked against the competitors currently outranking you — built to convert visitors into calls.</div>
+        <div class="tier-hr"></div>
+        <ul class="tier-feats">
+          <li>Everything in Tier 1, plus:</li>
+          <li>Full WordPress redesign, mobile-first</li>
+          <li>Online booking + lead capture</li>
+          <li>Interactive project cost estimator</li>
+          <li>Before/after project gallery</li>
+          <li>Testimonials with names + stars</li>
+          <li>Emergency bar + insurance billing CTA</li>
+          <li>5 city SEO landing pages</li>
+          <li>Handoff training — you own the code</li>
+        </ul>
+        <div class="tier-note">Matches what SERVPRO and PuroClean have, at a fraction of the cost.</div>
+      </div>
+
+      <!-- TIER 3 — RECOMMENDED -->
+      <div class="tier-card featured">
+        <div class="tier-ribbon gold">&#9733; Recommended for You</div>
+        <div class="tier-label">Tier 3</div>
+        <div class="tier-name">Growth System</div>
+        <div class="tier-hook">Rebuild + Content + Defense</div>
+        <div class="tier-price">$5,000 <sub>fixed</sub></div>
+        <div class="tier-desc">The complete WordPress build — with the SEO foundation, outreach system, and reputation defense baked in. This is what makes the site perform, not just exist.</div>
+        <div class="tier-hr"></div>
+        <ul class="tier-feats">
+          <li>Everything in Tier 2, plus:</li>
+          <li>10+ city SEO landing pages</li>
+          <li>WordPress SEO full config — RankMath + schema markup</li>
+          <li>Outreach email templates + sequences</li>
+          <li>Re-engagement forms for past customers</li>
+          <li>Review-bombing defense + filing removals</li>
+          <li>Response templates for fake reviews</li>
+          <li>Proactive review generation system</li>
+          <li>6 SEO blog articles — Denver-specific, high intent</li>
+          <li>30-post social content pack</li>
+          <li class="green">3 months local SEO monitoring — FREE</li>
+        </ul>
+        <div class="tier-note purple">Includes $900 in free local SEO monitoring per site</div>
+      </div>
+
+    </div>
+
+    <!-- BUNDLE -->
+    <div class="bundle">
+      <div>
+        <div class="bundle-eyebrow">Both Sites · Growth System</div>
+        <div class="bundle-title">Add Khan Construction on the Growth System.<br/>Get 3 months local SEO free on both.</div>
+        <div class="bundle-desc">Growth System on RHR + Growth System on Khan Construction = $1,800 in local SEO monitoring included free. Monthly rankings, GBP monitoring, and citation consistency — for both businesses, no extra cost.</div>
+      </div>
+      <div class="bundle-badge">
+        <div class="bundle-num">$1,800</div>
+        <div class="bundle-badge-label">value included free<br/>3 months × 2 sites</div>
+      </div>
+    </div>
+
+    <!-- COMPARISON TABLE -->
+    <div class="compare-wrap">
+      <div class="compare-title">What's in each tier</div>
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>What You Get</th>
+            <th class="c">Tier 1 · $1,500</th>
+            <th class="c">Tier 2 · $3,000</th>
+            <th class="c">Tier 3 · $5,000</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Technical fixes + SEO title/meta setup</td><td class="c cyes">✓</td><td class="c cyes">✓</td><td class="c cyes">✓</td></tr>
+          <tr><td>Google review widget + trust badges</td><td class="c cyes">✓</td><td class="c cyes">✓</td><td class="c cyes">✓</td></tr>
+          <tr><td>Google Business Profile cleanup</td><td class="c cyes">✓</td><td class="c cyes">✓</td><td class="c cyes">✓</td></tr>
+          <tr><td>Full WordPress redesign (mobile-first)</td><td class="c cno">—</td><td class="c cyes">✓</td><td class="c cyes">✓</td></tr>
+          <tr><td>Online booking + cost estimator</td><td class="c cno">—</td><td class="c cyes">✓</td><td class="c cyes">✓</td></tr>
+          <tr><td>Before/after gallery + testimonials</td><td class="c cno">—</td><td class="c cyes">✓</td><td class="c cyes">✓</td></tr>
+          <tr><td>City SEO landing pages</td><td class="c cno">—</td><td class="c" style="color:var(--ink);font-weight:600;">5 pages</td><td class="c" style="color:var(--ink);font-weight:600;">10+ pages</td></tr>
+          <tr><td>WordPress SEO config (RankMath + schema)</td><td class="c cno">—</td><td class="c cno">—</td><td class="c cyes">✓</td></tr>
+          <tr><td>Outreach email campaigns + forms</td><td class="c cno">—</td><td class="c cno">—</td><td class="c cyes">✓</td></tr>
+          <tr><td>Review-bombing defense + removals</td><td class="c cno">—</td><td class="c cno">—</td><td class="c cyes">✓</td></tr>
+          <tr><td>6 SEO blog articles + social cleanup</td><td class="c cno">—</td><td class="c cno">—</td><td class="c cyes">✓</td></tr>
+          <tr class="crow-hi"><td>3 months local SEO monitoring (free)</td><td class="c cno">—</td><td class="c cno">—</td><td class="c" style="color:var(--purple);font-weight:700;">✓ Both sites</td></tr>
+          <tr><td>Delivery timeline</td><td class="c" style="color:var(--muted);">3–4 wks</td><td class="c" style="color:var(--muted);">3–4 wks</td><td class="c" style="color:var(--muted);">4–5 wks</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- TRUST STRIP -->
+    <div class="trust-strip">
+      <div class="trust-item"><div class="trust-icon">🔒</div><div class="trust-title">You own everything</div><div class="trust-desc">Code, domain, content. Walk away and it all still works.</div></div>
+      <div class="trust-item"><div class="trust-icon">💵</div><div class="trust-title">Fixed price</div><div class="trust-desc">No hourly billing. No scope creep invoices. What we quote is what you pay.</div></div>
+      <div class="trust-item"><div class="trust-icon">📋</div><div class="trust-title">Milestone payments</div><div class="trust-desc">You see results before the next payment is due.</div></div>
+      <div class="trust-item"><div class="trust-icon">⚡</div><div class="trust-title">Start in 48 hours</div><div class="trust-desc">Agreement same day you choose a tier.</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ════════════════════════════════════════════════════
+     SUMMARY
+════════════════════════════════════════════════════ -->
+<div id="summary" class="bg-soft">
+  <div class="section-wrap">
+    <div class="section-eyebrow">Executive Summary</div>
+    <h2 class="section-title">The short version.</h2>
+    <p class="section-sub">Great brand. Broken foundation. One rebuild away from competing with the biggest names in Denver.</p>
+
+    <div class="stats-bar" style="margin-bottom:32px;">
+      <div class="stat-box"><div class="stat-num green">4.9★</div><div class="stat-label">Google Rating</div><div class="stat-sub red">Not shown on site</div></div>
+      <div class="stat-box"><div class="stat-num gold">12+</div><div class="stat-label">Services Offered</div><div class="stat-sub gold">Zero priced on site</div></div>
+      <div class="stat-box"><div class="stat-num purple">16</div><div class="stat-label">Cities Served</div><div class="stat-sub gold">No local SEO pages</div></div>
+      <div class="stat-box"><div class="stat-num red">$30K</div><div class="stat-label">Lost to bad agencies</div><div class="stat-sub red">Past 12 months</div></div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="card-title" style="color:var(--green);">✅ What's genuinely working</div>
+        <div class="issue good"><div class="issue-icon">⭐</div><div><div class="issue-title">4.9 Google Rating</div><div class="issue-desc">Exceptional trust signal that almost no competitor can match. This is the #1 asset.</div></div></div>
+        <div class="issue good"><div class="issue-icon">🎖️</div><div><div class="issue-title">Veteran-Owned Brand Story</div><div class="issue-desc">"Restore Honor" is a powerful, emotionally resonant name with a real narrative hook.</div></div></div>
+        <div class="issue good"><div class="issue-icon">🔧</div><div><div class="issue-title">Broad Service Coverage</div><div class="issue-desc">Plumbing + restoration + remodeling + HVAC under one roof. Very few competitors offer this.</div></div></div>
+        <div class="issue good"><div class="issue-icon">📍</div><div><div class="issue-title">Wide Denver Footprint</div><div class="issue-desc">16+ service cities listed. Strong geographic base for local SEO if built properly.</div></div></div>
+      </div>
+      <div class="card">
+        <div class="card-title" style="color:var(--red);">🚨 Critical problems</div>
+        <div class="issue crit"><div class="issue-icon">💀</div><div><div class="issue-title">Title Tag is "Home -"</div><div class="issue-desc">Google can't rank a page with no business name in the title. This alone kills search visibility.</div></div></div>
+        <div class="issue crit"><div class="issue-icon">⚠️</div><div><div class="issue-title">Images from Staging Server</div><div class="issue-desc">Photos loading from a GoDaddy staging FTP. These will break when that host changes.</div></div></div>
+        <div class="issue crit"><div class="issue-icon">🔗</div><div><div class="issue-title">URL Typo in Navigation</div><div class="issue-desc">"kictchen-remodeling" in nav URL. Hurts SEO and looks unprofessional.</div></div></div>
+        <div class="issue crit"><div class="issue-icon">👁️</div><div><div class="issue-title">4.9 Rating Hidden from Visitors</div><div class="issue-desc">The best trust signal they have is nowhere on the homepage. Competitors show it front and center.</div></div></div>
+      </div>
+    </div>
+
+    <div class="quote" style="margin-top:24px;">
+      <div class="quote-text">A veteran-owned, Denver-local, full-service restoration + plumbing + remodeling company with a 4.9 rating is a unicorn in this market. The rebuild should lead with that story and let the tech do the rest.</div>
+      <div class="quote-src">Easley Labs · Research Summary</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ════════════════════════════════════════════════════
+     SITE AUDIT
+════════════════════════════════════════════════════ -->
+<div id="audit" class="bg-white">
+  <div class="report-section">
+    <div class="report-section-header">
+      <div class="report-num">1</div>
+      <div>
+        <div class="report-section-title">Site Audit — rhrplumbing.com</div>
+        <div class="report-section-sub">Deep review of current site copy, structure, bugs, and SEO</div>
+      </div>
+    </div>
+
+    <div class="three-col" style="margin-bottom:24px;">
+      <div class="card"><div style="font-size:12px;color:var(--muted);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;">Platform</div><div style="font-size:17px;font-weight:700;">WordPress + Elementor 4.1</div><div style="font-size:14px;color:var(--muted);margin-top:4px;">Google Fonts · Font-display swap</div></div>
+      <div class="card"><div style="font-size:12px;color:var(--muted);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;">SEO Title Tag</div><div style="font-size:17px;font-weight:700;color:var(--red);">"Home -"</div><div style="font-size:14px;color:var(--muted);margin-top:4px;">Broken — no business name in title</div></div>
+      <div class="card"><div style="font-size:12px;color:var(--muted);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;">Tracking</div><div style="font-size:17px;font-weight:700;color:var(--green);">GTM Installed ✓</div><div style="font-size:14px;color:var(--muted);margin-top:4px;">Google Tag Manager active</div></div>
+    </div>
+
+    <div class="quote">
+      <div class="quote-text">Current H1: "Restore Honor Restoration and Plumbing Serving Residential and Commercial in Metro Denver"</div>
+      <div class="quote-src">rhrplumbing.com homepage · verbatim</div>
+    </div>
+
+    <div style="margin-top:24px;">
+      <div style="font-size:17px;font-weight:700;margin-bottom:16px;">Page Issues Found</div>
+      <div class="issue crit"><div class="issue-icon">🖼️</div><div><div class="issue-title">External Staging Image Host</div><div class="issue-desc">Multiple images load from a GoDaddy staging FTP server. Not hosted on the live domain — will eventually break.</div></div></div>
+      <div class="issue warn"><div class="issue-icon">📋</div><div><div class="issue-title">Duplicate Content Block</div><div class="issue-desc">"Thinking of Rebuilding or Renovating?" appears word-for-word twice on the homepage. Google penalizes this.</div></div></div>
+      <div class="issue warn"><div class="issue-icon">📞</div><div><div class="issue-title">Two Different Phone Numbers</div><div class="issue-desc">303-808-8499 and 983-888-9990 appear inconsistently. GBP citation consistency is critical for local SEO.</div></div></div>
+      <div class="issue warn"><div class="issue-icon">🔗</div><div><div class="issue-title">Nav URL Typo: "kictchen-remodeling"</div><div class="issue-desc">Misspelled slug in the Kitchen Remodeling nav link. Hurts SEO and signals poor attention to detail.</div></div></div>
+      <div class="issue good" style="margin-top:4px;"><div class="issue-icon">🗺️</div><div><div class="issue-title">16 Service Cities Listed</div><div class="issue-desc">Good foundation. With individual city landing pages, this is a significant local SEO opportunity.</div></div></div>
+    </div>
+
+    <div style="margin-top:32px;">
+      <div style="font-size:17px;font-weight:700;margin-bottom:16px;">Immediate Technical Fixes</div>
+      <div class="fix-list">
+        <div class="fix-item"><div class="fix-num">1.</div>Fix title tag → "RHR | Water Damage &amp; Plumbing Denver | Veteran-Owned"</div>
+        <div class="fix-item"><div class="fix-num">2.</div>Migrate all images from staging FTP to live domain</div>
+        <div class="fix-item"><div class="fix-num">3.</div>Fix kitchen-remodeling URL slug typo in navigation</div>
+        <div class="fix-item"><div class="fix-num">4.</div>Remove duplicate homepage content block</div>
+        <div class="fix-item"><div class="fix-num">5.</div>Standardize phone number — pick one, use it everywhere</div>
+        <div class="fix-item"><div class="fix-num">6.</div>Add Google review schema markup for star ratings in search</div>
+        <div class="fix-item"><div class="fix-num">7.</div>Add IICRC certification image — it's mentioned in copy but not shown</div>
+        <div class="fix-item"><div class="fix-num">8.</div>Clean Facebook page of prior bad agency content</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ════════════════════════════════════════════════════
+     COMPETITIVE LANDSCAPE
+════════════════════════════════════════════════════ -->
+<div id="competitors" class="bg-soft">
+  <div class="report-section">
+    <div class="report-section-header">
+      <div class="report-num">2</div>
+      <div>
+        <div class="report-section-title">Competitive Landscape</div>
+        <div class="report-section-sub">25 competitors analyzed across Denver plumbing, water damage, and restoration</div>
+      </div>
+    </div>
+
+    <p style="font-size:15px;color:var(--muted);margin-bottom:20px;">Tier 1 = National franchise / dominant local. &nbsp;Tier 2 = Established local competitor. &nbsp;Tier 3 = Similar footprint to RHR.</p>
+
+    <div class="comp-table-wrap">
+      <table class="comp-table">
+        <thead>
+          <tr><th>Company</th><th>Tier</th><th>Review Widget</th><th>Booking</th><th>Live Chat</th><th>Blog/SEO</th><th>Vet-Owned</th></tr>
+        </thead>
+        <tbody>
+          <tr><td style="font-weight:700;">SERVPRO Denver</td><td><span class="t1">Tier 1</span></td><td class="ck">✓</td><td class="ck">✓</td><td class="ck">✓</td><td class="ck">✓</td><td class="cx">✗</td></tr>
+          <tr><td style="font-weight:700;">ServiceMaster Denver</td><td><span class="t1">Tier 1</span></td><td class="ck">✓</td><td class="ck">✓</td><td class="ck">✓</td><td class="ck">✓</td><td class="cx">✗</td></tr>
+          <tr><td style="font-weight:700;">Roto-Rooter Denver</td><td><span class="t1">Tier 1</span></td><td class="ck">✓</td><td class="ck">✓</td><td class="ck">✓</td><td class="ck">✓</td><td class="cx">✗</td></tr>
+          <tr><td style="font-weight:700;">Paul Davis Restoration</td><td><span class="t1">Tier 1</span></td><td class="ck">✓</td><td class="ck">✓</td><td class="ck">✓</td><td class="ck">✓</td><td class="cx">✗</td></tr>
+          <tr><td style="font-weight:700;">PuroClean Denver</td><td><span class="t1">Tier 1</span></td><td class="ck">✓</td><td class="ck">✓</td><td class="ck">✓</td><td class="ck">✓</td><td class="cx">✗</td></tr>
+          <tr><td style="font-weight:700;">Abbotts Cleanup &amp; Restoration</td><td><span class="t2">Tier 2</span></td><td class="ck">✓</td><td class="ck">✓</td><td class="cp">~</td><td class="cp">~</td><td class="cx">✗</td></tr>
+          <tr><td style="font-weight:700;">ATI Restoration Denver</td><td><span class="t2">Tier 2</span></td><td class="ck">✓</td><td class="ck">✓</td><td class="cx">✗</td><td class="ck">✓</td><td class="cx">✗</td></tr>
+          <tr><td style="font-weight:700;">FBC Remodel Denver</td><td><span class="t2">Tier 2</span></td><td class="ck">✓</td><td class="ck">✓</td><td class="cp">~</td><td class="ck">✓</td><td class="cx">✗</td></tr>
+          <tr><td style="font-weight:700;">Team Dave Logan</td><td><span class="t2">Tier 2</span></td><td class="ck">✓</td><td class="ck">✓</td><td class="cp">~</td><td class="ck">✓</td><td class="cx">✗</td></tr>
+          <tr><td style="font-weight:700;">Stonebridge Builders Denver</td><td><span class="t2">Tier 2</span></td><td class="ck">✓</td><td class="cp">~</td><td class="cx">✗</td><td class="cp">~</td><td class="ck">✓</td></tr>
+          <tr><td style="font-weight:700;">Rytech Restoration Denver</td><td><span class="t2">Tier 2</span></td><td class="ck">✓</td><td class="ck">✓</td><td class="cx">✗</td><td class="ck">✓</td><td class="cx">✗</td></tr>
+          <tr><td style="font-weight:700;">Rainbow International Denver</td><td><span class="t2">Tier 2</span></td><td class="ck">✓</td><td class="ck">✓</td><td class="cp">~</td><td class="ck">✓</td><td class="cx">✗</td></tr>
+          <tr><td style="font-weight:700;">Pure Restore Colorado</td><td><span class="t2">Tier 2</span></td><td class="ck">✓</td><td class="cp">~</td><td class="cx">✗</td><td class="cp">~</td><td class="cx">✗</td></tr>
+          <tr><td style="font-weight:700;">Regal Restoration Denver</td><td><span class="t3">Tier 3</span></td><td class="cp">~</td><td class="cp">~</td><td class="cx">✗</td><td class="cx">✗</td><td class="cx">✗</td></tr>
+          <tr><td style="font-weight:700;color:var(--gold);">RHR Plumbing (Current)</td><td><span class="t3">Tier 3</span></td><td class="cx">✗</td><td class="cx">✗</td><td class="cx">✗</td><td class="cx">✗</td><td class="cp">~</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:13px;color:var(--muted);margin-top:12px;">✓ Present &nbsp;·&nbsp; ~ Partial/Basic &nbsp;·&nbsp; ✗ Missing</p>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ════════════════════════════════════════════════════
+     GAP ANALYSIS
+════════════════════════════════════════════════════ -->
+<div id="gaps" class="bg-white">
+  <div class="report-section">
+    <div class="report-section-header">
+      <div class="report-num">3</div>
+      <div>
+        <div class="report-section-title">Gap Analysis</div>
+        <div class="report-section-sub">What the top competitors have that RHR doesn't — ranked by conversion impact</div>
+      </div>
+    </div>
+
+    <div class="gap-item"><div class="gap-num">1</div><div><div class="gap-title">Google Review Widget on Homepage</div><div class="gap-desc">Every Tier 1 and most Tier 2 competitors display their Google star rating prominently. RHR's 4.9 is better than nearly all of them — but nobody visiting the site can see it. This is the single highest-impact fix.</div><div class="gap-who">Who does it: SERVPRO · ServiceMaster · Abbotts · ATI · PuroClean · Paul Davis</div></div></div>
+    <div class="gap-item"><div class="gap-num">2</div><div><div class="gap-title">Online Booking / Instant Lead Capture</div><div class="gap-desc">Competitors with online scheduling convert 2–3x more leads from Google traffic. When someone's pipe is bursting at 11pm, they won't call — they'll book online. RHR loses those leads entirely.</div><div class="gap-who">Who does it: SERVPRO · Roto-Rooter · FBC Remodel · Team Dave Logan · Rytech</div></div></div>
+    <div class="gap-item"><div class="gap-num">3</div><div><div class="gap-title">Veteran-Owned Trust Badge — Front and Center</div><div class="gap-desc">"Restore Honor" is an incredible brand name with a real story. Only one competitor (Stonebridge) leads with veteran-owned status. RHR should own that positioning hard in the Denver market — nobody else pairs it with full-service restoration + plumbing.</div><div class="gap-who">Differentiation angle: Vet-Owned + full-service restoration + plumbing — nobody else has all three</div></div></div>
+    <div class="gap-item"><div class="gap-num">4</div><div><div class="gap-title">Insurance Direct Billing CTA</div><div class="gap-desc">ServiceMaster and Pure Restore both lead with "We work with your insurance company." This removes the biggest objection in water damage calls. RHR mentions it once at the bottom — it should be in the hero.</div><div class="gap-who">Who leads with it: ServiceMaster · Pure Restore · SERVPRO · Roto-Rooter</div></div></div>
+    <div class="gap-item"><div class="gap-num">5</div><div><div class="gap-title">Before/After Project Gallery</div><div class="gap-desc">RHR has real project photos — which is great. But a before/after slider showing the transformation is one of the highest-converting elements for any restoration or remodeling business.</div><div class="gap-who">Who does it well: Abbotts · Colorado Western · FBC Remodel</div></div></div>
+    <div class="gap-item"><div class="gap-num">6</div><div><div class="gap-title">City / Neighborhood SEO Landing Pages</div><div class="gap-desc">RHR lists 16 cities but has no individual landing pages for any of them. Competitors rank on page 1 for "water damage Aurora CO" and "plumber Parker CO" by having dedicated content pages.</div><div class="gap-who">Quick win: Aurora, Parker, Centennial, Littleton, Highlands Ranch</div></div></div>
+    <div class="gap-item"><div class="gap-num">7</div><div><div class="gap-title">Blog / Content Marketing for SEO</div><div class="gap-desc">Zero content pages means zero organic traffic from informational searches. "How much does mold remediation cost in Denver," "water damage vs flood damage insurance," and "signs of hidden water damage" drive thousands of monthly searches — all going to competitors.</div><div class="gap-who">Quick win: 4–6 high-intent articles covering RHR's core services</div></div></div>
+    <div class="gap-item"><div class="gap-num">8</div><div><div class="gap-title">Response Time Guarantee</div><div class="gap-desc">ServiceMaster features "4-hour response guarantee" as a primary headline differentiator. RHR says "24/7 Emergency Service" but doesn't make a specific guarantee — which converts worse than a specific promise.</div><div class="gap-who">Example copy: "On-site in 60 minutes or the inspection is free"</div></div></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ════════════════════════════════════════════════════
+     REDESIGN PLAN
+════════════════════════════════════════════════════ -->
+<div id="redesign" class="bg-soft">
+  <div class="report-section">
+    <div class="report-section-header">
+      <div class="report-num">4</div>
+      <div>
+        <div class="report-section-title">Redesign Recommendations</div>
+        <div class="report-section-sub">What the new RHR site should include, feel like, and do</div>
+      </div>
+    </div>
+
+    <div class="quote" style="margin-bottom:32px;">
+      <div class="quote-text">Proposed Hero Headline: "Denver's Veteran-Owned Restoration Team. We Show Up When Everything Goes Wrong."</div>
+      <div class="quote-src">Easley Labs concept · Replaces current generic H1</div>
+    </div>
+
+    <div class="feature-grid">
+      <div class="feature-card"><div class="feature-icon">⚡</div><div class="feature-title">Emergency Response Bar</div><div class="feature-desc">Sticky top bar: "24/7 Emergency Line: 303-808-8499 · On Our Way in 60 Minutes." Scrolls with the page, never disappears.</div></div>
+      <div class="feature-card"><div class="feature-icon">⭐</div><div class="feature-title">Live Review Widget</div><div class="feature-desc">Embedded Google Reviews showing the 4.9 rating with real reviews cycling below the hero. Instant trust for any new visitor.</div></div>
+      <div class="feature-card"><div class="feature-icon">🎖️</div><div class="feature-title">Veteran-Owned Hero Badge</div><div class="feature-desc">Military star badge in the hero section. "Veteran-Owned · Veteran-Operated · Proudly Serving Denver." Impossible to miss.</div></div>
+      <div class="feature-card"><div class="feature-icon">🛡️</div><div class="feature-title">Insurance Direct Billing CTA</div><div class="feature-desc">"We handle your insurance claim directly — so you don't have to fight for it." Removes the #1 objection in water damage calls.</div></div>
+      <div class="feature-card"><div class="feature-icon">📸</div><div class="feature-title">Before/After Slider Gallery</div><div class="feature-desc">Interactive before/after gallery using real RHR project photos. Nothing converts restoration leads better than seeing the transformation.</div></div>
+      <div class="feature-card"><div class="feature-icon">🧮</div><div class="feature-title">Project Cost Estimator</div><div class="feature-desc">"What are you dealing with?" → water damage / mold / remodel / plumbing → estimated range + "Get My Free Assessment" CTA.</div></div>
+      <div class="feature-card"><div class="feature-icon">📅</div><div class="feature-title">Instant Booking / Lead Form</div><div class="feature-desc">Book an inspection or emergency call directly. Calendar widget or Calendly integration. Captures leads at 2am when phones go unanswered.</div></div>
+      <div class="feature-card"><div class="feature-icon">📍</div><div class="feature-title">City SEO Landing Pages</div><div class="feature-desc">Dedicated pages for Aurora, Parker, Centennial, Littleton, Highlands Ranch — each targeting local search queries with unique content.</div></div>
+      <div class="feature-card"><div class="feature-icon">✍️</div><div class="feature-title">SEO Blog Content</div><div class="feature-desc">"How much does water damage restoration cost in Denver?" · "Signs of hidden mold." High-intent content that ranks and converts.</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ════════════════════════════════════════════════════
+     WORDPRESS + SEO
+════════════════════════════════════════════════════ -->
+<div id="wordpress" class="bg-white">
+  <div class="report-section">
+    <div class="report-section-header">
+      <div class="report-num">5</div>
+      <div>
+        <div class="report-section-title">Why WordPress — and Why It Wins for SEO</div>
+        <div class="report-section-sub">The platform choice that sets this site up to compete long-term</div>
+      </div>
+    </div>
+
+    <div class="wp-callout">
+      <div class="wp-header">
+        <div class="wp-icon-wrap">🛠️</div>
+        <div>
+          <div class="wp-title">WordPress is the right call for RHR</div>
+          <div class="wp-sub">Flexible · Widely supported · Built for growth</div>
+        </div>
+      </div>
+      <div class="wp-body">WordPress powers 43% of the internet for a reason. For a business like RHR — with multiple service categories, 16+ service cities, and a need to publish ongoing content — it's the right foundation. It's flexible enough to handle everything from emergency landing pages to a full blog strategy, and it hands control back to you without requiring a developer for every update.</div>
+      <div class="wp-body" style="margin-bottom:0;">The honest truth is that WordPress out of the box doesn't rank. It needs proper configuration — the right SEO plugin, schema markup, page speed optimization, and a content strategy. That's what we build in. You don't just get a website. You get a site that's actually set up to be found.</div>
+    </div>
+
+    <div class="wp-benefits">
+      <div class="wp-benefit">
+        <div class="wp-benefit-title">RankMath SEO Configuration</div>
+        <div class="wp-benefit-desc">We configure RankMath end-to-end — title templates, meta descriptions, XML sitemaps, breadcrumbs, and local business settings. The kind of setup most agencies skip.</div>
+      </div>
+      <div class="wp-benefit">
+        <div class="wp-benefit-title">Schema Markup Built In</div>
+        <div class="wp-benefit-desc">LocalBusiness, Service, Review, and FAQ schema for every page. Google uses this to show star ratings, business hours, and service info directly in search results.</div>
+      </div>
+      <div class="wp-benefit">
+        <div class="wp-benefit-title">Page Speed Optimization</div>
+        <div class="wp-benefit-desc">Caching, image compression, lazy loading, and Core Web Vitals tuning. Google's page experience signals directly affect where you rank — a slow site costs you positions.</div>
+      </div>
+      <div class="wp-benefit">
+        <div class="wp-benefit-title">City Page Architecture</div>
+        <div class="wp-benefit-desc">WordPress makes it easy to build and manage 10+ city landing pages with consistent structure but unique content — the SEO pattern that gets local businesses on page 1.</div>
+      </div>
+      <div class="wp-benefit">
+        <div class="wp-benefit-title">Blog for Long-Term Traffic</div>
+        <div class="wp-benefit-desc">WordPress's built-in blog powers your content strategy. High-intent articles like "water damage restoration cost Denver" drive consistent organic traffic — and that traffic compounds over time.</div>
+      </div>
+      <div class="wp-benefit">
+        <div class="wp-benefit-title">You Control Everything</div>
+        <div class="wp-benefit-desc">No proprietary builder, no locked-down platform. You can add pages, update content, add plugins, or hand it to any WordPress developer in the world. Nothing stops because you left us.</div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-block">
+      <div class="cta-title">Ready to build something that lasts?</div>
+      <div class="cta-sub">Pick a tier and we can have the agreement over same day.</div>
+      <div class="cta-btns">
+        <a href="mailto:nate@easleylabs.com?subject=RHR — Let's Get Started" class="btn-white">Get Started → nate@easleylabs.com</a>
+        <a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ3QQRlHncigH-vHUa-uzBWqrnr0-EIDgebi8w5IvDarz2EZl65xm8ija3WTbB0csHHG0bXELjq4" target="_blank" class="btn-ghost">Book a Call</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 507.368 160" width="120" height="30" role="img" aria-label="Easley Labs">
+    <circle cx="48.626" cy="109.653" r="4.738" fill="#FFFFFF"/>
+    <path d="M58.385 99.894 L92.684 65.595" fill="none" stroke="#FFFFFF" stroke-width="9.476" stroke-linecap="round"/>
+    <path d="M84.650 50.660 L117.610 41.390 L107.310 74.350 Z" fill="none" stroke="#FFFFFF" stroke-width="4.738" stroke-linejoin="miter" stroke-linecap="square"/>
+    <path d="M154.582 72.49V80.158H166.948V87.286H154.582V95.602H168.568V103H145.348V65.092H168.568V72.49Z" fill="#FFFFFF"/>
+    <path d="M355.973 98.308H367.958V103H350.159V67.555H355.973Z" fill="#8E6BEE"/>
+  </svg>
+  <div class="footer-right">Prepared by Easley Labs · Confidential · June 2026 · nate@easleylabs.com</div>
+</footer>
+
 <script>
-  const sections = document.querySelectorAll('.section');
-  const navItems = document.querySelectorAll('.nav-item');
+  const sections = document.querySelectorAll('[id]');
+  const navLinks = document.querySelectorAll('.report-nav a');
   window.addEventListener('scroll', () => {
     let current = '';
-    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
-    navItems.forEach(n => {
-      n.classList.remove('active');
-      if (n.getAttribute('href') === '#' + current) n.classList.add('active');
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 140) current = s.id; });
+    navLinks.forEach(a => {
+      a.classList.remove('active');
+      if (a.getAttribute('href') === '#' + current) a.classList.add('active');
     });
   });
 </script>
